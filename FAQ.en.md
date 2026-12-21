@@ -4,6 +4,14 @@
 
 [Home](README.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
+## 1.6.4 fixes reopening after End task
+
+Ending WBLink in Task Manager could leave the local service running. Once active work finishes, the service now releases the port if its launcher has exited. Minimizing or clicking × still keeps WBLink in the tray.
+
+- **Already seeing “Port in use”?** For a standard 1.6.3 installation, finish active tasks and run the 1.6.4 installer directly. It checks the old launcher, installation path and ownership of both local ports before asking an orphaned service to quit. Leave other Python processes alone.
+- **Still able to open WBLink?** Choose **Settings → Check now → Download → Restart to update**. For a manual install, first quit any running older version from the tray.
+- If the warning persists, save your work and restart Windows. Check for other applications using port 18527 if necessary.
+
 ## Home still shows Pending after setup
 
 If Home reports both a catalog mismatch and external provider edits, update WBLink to 1.6.2 or later. Keep the CC Switch proxy running while Home refreshes. WBLink can repair known catalog regeneration changes when the provider settings are equivalent.
