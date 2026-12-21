@@ -10,6 +10,16 @@ If Home reports both a catalog mismatch and external provider edits, update WBLi
 
 If the warning remains, check your original default provider, WBLink membership and any manual edits to provider settings or model lists. Keep your configuration. Share only version numbers and redacted messages in a report. Never upload databases, tokens or sign-in files.
 
+## Model names or availability differ from CodeBuddy
+
+1. Compare with `/model list` in the [CodeBuddy CLI](https://www.codebuddy.cn/docs/cli/slash-commands) using the same account and profile. WBLink reads the last complete local CLI catalog. It does not query the cloud on every refresh.
+2. Choose **Models → Reload**. Review missing routes and select the models to keep, then sync to CC Switch. Do not remove your main provider. Restart Codex if its list is cached.
+3. If the catalog is missing, check sign-in. A temporary read failure preserves saved choices. No substitute model is selected for an old conversation.
+
+## Update or change the theme
+
+Finish active work and choose **Settings → Restart to update** after downloading. For an unresponsive older window, use the tray's Quit action before launching the installer manually. **Settings → Appearance** defaults to light and remembers dark mode.
+
 ## Change the language
 
 Open **Settings → Language** (设置 → 语言). Choose **English**, **简体中文**, or **System default**. To change the language of a model’s reply, ask for it in the conversation.
@@ -33,7 +43,7 @@ Open **Settings → Language** (设置 → 语言). Choose **English**, **简体
 2. If WBLink is still available to add, click **+** next to it and check that it appears among the added providers.
 3. If Codex is in direct mode, switch to aggregation mode and confirm your original default. Keep **OpenAI Official** if you were using your official account.
 4. If CC Switch cannot read the catalog, confirm Codex is installed and signed in, and that the default provider can list models.
-5. Wait until Home shows the synced count. Save your work, fully quit Codex, reopen it and look for **（workbuddy）** in a new chat.
+5. Wait until Home shows the synced count. Save your work, fully quit Codex, reopen it and look for **（WBLink）** in a new chat.
 
 If this still fails, use **Settings → Diagnostics**. Keep your CC Switch database and Codex configuration intact.
 

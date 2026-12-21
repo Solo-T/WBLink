@@ -8,28 +8,31 @@
 
 **Use your CodeBuddy models from the Codex model picker.**
 
-[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.2)
-[![v1.6.2 stable](https://img.shields.io/badge/v1.6.2-Stable-00866b?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.2)
-[![Download online installer](https://img.shields.io/badge/Download-1.11%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/WBLink-1.6.2-Windows-x64-Online.exe)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.3)
+[![v1.6.3 stable](https://img.shields.io/badge/v1.6.3-Stable-00866b?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.3)
+[![Download online installer](https://img.shields.io/badge/Download-0.83%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.3/WBLink-1.6.3-Windows-x64-Online.exe)
 
-[Download for Windows](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/WBLink-1.6.2-Windows-x64-Online.exe) · [Setup](#setup) · [FAQ](FAQ.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
+[Download for Windows](https://github.com/Solo-T/WBLink/releases/download/v1.6.3/WBLink-1.6.3-Windows-x64-Online.exe) · [Setup](#setup) · [FAQ](FAQ.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
 </div>
 
-WBLink is a Windows tray app that connects your [CodeBuddy Code CLI](https://www.codebuddy.cn/docs/cli/overview) account to Codex through [CC Switch](https://github.com/farion1231/cc-switch). Keep your existing default provider and choose a model marked **（workbuddy）** when you want to use CodeBuddy.
+WBLink is a Windows tray app that connects your [CodeBuddy Code CLI](https://www.codebuddy.cn/docs/cli/overview) account to Codex through [CC Switch](https://github.com/farion1231/cc-switch). Keep your existing default provider and choose a model marked **（WBLink）** when you want to use CodeBuddy.
 
 For example, ask one model about an error screenshot and open another chat to review your fix. Codex still handles tools, commands, file edits and approvals. You do not need the WorkBuddy desktop client or a manually configured API key for this connection.
 
 > [!IMPORTANT]
-> **WBLink 1.6.2 is a stable release for Windows x64.** Install and sign in to Codex first. You may need to confirm aggregation in CC Switch. Your CodeBuddy account determines model access and charges. [Known limitations](#known-limitations)
+> **WBLink 1.6.3 is a stable release for Windows x64.** Install and sign in to Codex first. You may need to confirm aggregation in CC Switch. Your CodeBuddy account determines model access and charges. [Known limitations](#known-limitations)
 
 ![WBLink Home and Models screens](assets/overview.en.png)
 
-## Fixed in 1.6.2
+## What's new in 1.6.3
 
-Home now recognizes the existing provider when CC Switch reformats its configuration. Initial setup waits for the local proxy. The restart prompt clears once Codex restarts.
+- The new window waits for the previous app to exit during an update. Finish active tasks, then in 1.6.2 choose **Settings → Check now → Download → Restart to update**. Skip the download if the update is ready.
+- **Models** follows the last complete local CodeBuddy CLI catalog, including names and order. **Reload** rereads it without sending a model request. Select extra models as needed and review unavailable routes before syncing.
+- Codex shows one **（WBLink）** suffix. Keep your existing provider and restart Codex to reload its list. Review any custom provider edits before syncing.
+- **Settings → Appearance** switches between light (default) and dark. Look for the new green W icon.
 
-In 1.6.1, choose **Settings → Check now → Download → Restart to update**. If the download is ready, skip to the last step. Keep your existing connection.
+For a manual upgrade, finish tasks and use **Settings → Quit WBLink and stop service** before launching the installer. Closing the window keeps the service running.
 
 ## Language
 
@@ -41,18 +44,18 @@ Choose **Settings → Language** (设置 → 语言) to switch between **System 
 
 | File | When to use it |
 | --- | --- |
-| **[Online.exe · 1.11 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/WBLink-1.6.2-Windows-x64-Online.exe)** | Recommended. Downloads Python and Node.js from their official sites during setup. |
-| [Setup.exe · 46.75 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/WBLink-1.6.2-Windows-x64-Setup.exe) | Includes both runtimes. First-time CodeBuddy setup, missing dependencies and sign-in still require internet access. |
+| **[Online.exe · 0.83 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.3/WBLink-1.6.3-Windows-x64-Online.exe)** | Recommended. Downloads Python and Node.js from their official sites during setup. |
+| [Setup.exe · 46.47 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.3/WBLink-1.6.3-Windows-x64-Setup.exe) | Includes both runtimes. First-time CodeBuddy setup, missing dependencies and sign-in still require internet access. |
 
 Both packages provide the same features. GitHub’s **Source code** archives contain only public documentation and images.
 
 <details>
 <summary>Verify your download</summary>
 
-The EXEs are not Windows code-signed. Download from this repository’s [release page](https://github.com/Solo-T/WBLink/releases/tag/v1.6.2). Run this command in your downloads folder and compare the result with the matching entry in [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/SHA256SUMS.txt). Do not run files with mismatched hashes.
+The EXEs are not Windows code-signed. Download from this repository’s [release page](https://github.com/Solo-T/WBLink/releases/tag/v1.6.3). Run this command in your downloads folder and compare the result with the matching entry in [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.3/SHA256SUMS.txt). Do not run files with mismatched hashes.
 
 ```powershell
-Get-FileHash .\WBLink-1.6.2-Windows-x64-*.exe -Algorithm SHA256
+Get-FileHash .\WBLink-1.6.3-Windows-x64-*.exe -Algorithm SHA256
 ```
 
 The app uses the signed `WBLink-Windows-x64.json` update manifest automatically.
@@ -85,7 +88,7 @@ Keep WBLink as a member, not the default provider. If the model list is unavaila
 
 ### 4. Pick a model in Codex
 
-Save your work and fully quit and reopen Codex. Start a new chat and select a model such as **GPT-6.2 Sol（workbuddy）**. Try a simple question without project data, then check **Usage → Recent requests**. Sending messages may consume credits.
+Save your work and fully quit and reopen Codex. Start a new chat and select a model such as **GPT-6.2-Sol（WBLink）**. Try a simple question without project data, then check **Usage → Recent requests**. Sending messages may consume credits.
 
 Keep both WBLink and CC Switch running. Closing the WBLink window minimizes it to the system tray.
 
@@ -101,7 +104,7 @@ Keep both WBLink and CC Switch running. Closing the WBLink window minimizes it t
 | Remove the integration | Move your default and subagent models back to other providers, then choose **Settings → Disconnect**. [Full instructions](FAQ.en.md#disconnect) |
 
 <details>
-<summary><strong>18 default models</strong></summary>
+<summary><strong>18 recommended defaults, subject to account availability</strong></summary>
 
 | Family | Models |
 | --- | --- |
@@ -113,7 +116,7 @@ Keep both WBLink and CC Switch running. Closing the WBLink window minimizes it t
 | Hy4 | Hy4, Hy4 Flash |
 | Other | GLM 5.4, DeepSeek V4.1 Flash, Xiaomi MiMo V2.6 Pro |
 
-Other eligible models from your account catalog are available after sign-in. Extra models have not all been tested. The workbuddy suffix identifies the route.
+Other eligible models from your account catalog are available after sign-in. Extra models have not all been tested. The WBLink suffix identifies the route.
 
 </details>
 
@@ -124,7 +127,7 @@ Other eligible models from your account catalog are available after sign-in. Ext
 
 </details>
 
-Screens show the 1.6.1 interface with sample data.
+Screens show the 1.6.3 interface with sample data.
 
 ## Known limitations
 
@@ -133,6 +136,10 @@ Screens show the 1.6.1 interface with sample data.
 - Vision means image input. It does not guarantee image generation or audio and video support. Public summaries and their display depend on the provider and Codex.
 
 ## Data and billing
+
+WBLink is an independent utility. Product and model names identify compatible services. No affiliation, endorsement or third-party account rights are implied. Check the [CodeBuddy terms](https://www.codebuddy.cn/agreement/), particularly sections 6.5 and 8.2, and your organization's policies before connecting. If your permissions are unclear, confirm with the provider first.
+
+WBLink reads the local CLI model catalog and records usage metadata such as timestamps, request IDs, models, reported credits and latency in `%LOCALAPPDATA%\WBLink\usage.jsonl`. Updates contact GitHub. Keep the account folder private. The [CLI](https://www.codebuddy.cn/docs/cli/overview) and [CC Switch](https://github.com/farion1231/cc-switch/blob/v4.0.59/LICENSE) are installed separately and retain their own terms. The installed app includes third-party notices in `Licenses` and `python/LICENSE.txt` for Node.js, npm, WebView2 SDK and Python.
 
 When you select a WBLink route, relevant prompts, context, attachments and tool results pass through the local service to CodeBuddy. Only send information you are authorized to share with that service. WBLink does not provide accounts or credits.
 
