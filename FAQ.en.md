@@ -4,6 +4,12 @@
 
 [Home](README.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
+## Home still shows Pending after setup
+
+If Home reports both a catalog mismatch and external provider edits, update WBLink to 1.6.2 or later. Keep the CC Switch proxy running while Home refreshes. WBLink can repair known catalog regeneration changes when the provider settings are equivalent.
+
+If the warning remains, check your original default provider, WBLink membership and any manual edits to provider settings or model lists. Keep your configuration. Share only version numbers and redacted messages in a report. Never upload databases, tokens or sign-in files.
+
 ## Change the language
 
 Open **Settings → Language** (设置 → 语言). Choose **English**, **简体中文**, or **System default**. To change the language of a model’s reply, ask for it in the conversation.

@@ -8,11 +8,11 @@
 
 **Use your CodeBuddy models from the Codex model picker.**
 
-[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1)
-[![v1.6.1 stable](https://img.shields.io/badge/v1.6.1-Stable-00866b?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1)
-[![Download online installer](https://img.shields.io/badge/Download-1.11%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.2)
+[![v1.6.2 stable](https://img.shields.io/badge/v1.6.2-Stable-00866b?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.2)
+[![Download online installer](https://img.shields.io/badge/Download-1.11%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/WBLink-1.6.2-Windows-x64-Online.exe)
 
-[Download for Windows](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe) · [Setup](#setup) · [FAQ](FAQ.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
+[Download for Windows](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/WBLink-1.6.2-Windows-x64-Online.exe) · [Setup](#setup) · [FAQ](FAQ.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
 </div>
 
@@ -21,32 +21,38 @@ WBLink is a Windows tray app that connects your [CodeBuddy Code CLI](https://www
 For example, ask one model about an error screenshot and open another chat to review your fix. Codex still handles tools, commands, file edits and approvals. You do not need the WorkBuddy desktop client or a manually configured API key for this connection.
 
 > [!IMPORTANT]
-> **WBLink 1.6.1 is a stable release for Windows x64.** Install and sign in to Codex first. You may need to confirm aggregation in CC Switch. Your CodeBuddy account determines model access and charges. [Known limitations](#known-limitations)
+> **WBLink 1.6.2 is a stable release for Windows x64.** Install and sign in to Codex first. You may need to confirm aggregation in CC Switch. Your CodeBuddy account determines model access and charges. [Known limitations](#known-limitations)
 
 ![WBLink Home and Models screens](assets/overview.en.png)
 
-## New in 1.6.1
+## Fixed in 1.6.2
+
+Home now recognizes the existing provider when CC Switch reformats its configuration. Initial setup waits for the local proxy. The restart prompt clears once Codex restarts.
+
+In 1.6.1, choose **Settings → Check now → Download → Restart to update**. If the download is ready, skip to the last step. Keep your existing connection.
+
+## Language
 
 Choose **Settings → Language** (设置 → 语言) to switch between **System default**, **简体中文** and **English**. Chinese Windows displays Simplified Chinese by default. Other Windows languages use English. Your choice applies immediately and persists across restarts. It does not change your model selections, conversations or the language of other apps.
 
-**Upgrading from 1.6.0?** Wait for active tasks to finish. In Settings, choose **Quit WBLink and stop service** (退出 WBLink 并停止服务), then run either installer below. Closing the window alone leaves WBLink running.
+**Upgrading manually?** Wait for active tasks to finish. In Settings, choose **Quit WBLink and stop service** (退出 WBLink 并停止服务), then run either installer below. Closing the window alone leaves WBLink running.
 
 ## Choose an installer
 
 | File | When to use it |
 | --- | --- |
-| **[Online.exe · 1.11 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)** | Recommended. Downloads Python and Node.js from their official sites during setup. |
-| [Setup.exe · 46.75 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Setup.exe) | Includes both runtimes. First-time CodeBuddy setup, missing dependencies and sign-in still require internet access. |
+| **[Online.exe · 1.11 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/WBLink-1.6.2-Windows-x64-Online.exe)** | Recommended. Downloads Python and Node.js from their official sites during setup. |
+| [Setup.exe · 46.75 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/WBLink-1.6.2-Windows-x64-Setup.exe) | Includes both runtimes. First-time CodeBuddy setup, missing dependencies and sign-in still require internet access. |
 
 Both packages provide the same features. GitHub’s **Source code** archives contain only public documentation and images.
 
 <details>
 <summary>Verify your download</summary>
 
-The EXEs are not Windows code-signed. Download from this repository’s [release page](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1). Run this command in your downloads folder and compare the result with the matching entry in [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/SHA256SUMS.txt). Do not run files with mismatched hashes.
+The EXEs are not Windows code-signed. Download from this repository’s [release page](https://github.com/Solo-T/WBLink/releases/tag/v1.6.2). Run this command in your downloads folder and compare the result with the matching entry in [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.2/SHA256SUMS.txt). Do not run files with mismatched hashes.
 
 ```powershell
-Get-FileHash .\WBLink-1.6.1-Windows-x64-*.exe -Algorithm SHA256
+Get-FileHash .\WBLink-1.6.2-Windows-x64-*.exe -Algorithm SHA256
 ```
 
 The app uses the signed `WBLink-Windows-x64.json` update manifest automatically.
@@ -122,7 +128,7 @@ Screens show the 1.6.1 interface with sample data.
 
 ## Known limitations
 
-- The previous Windows image test passed on 16 of 18 routes. The protocol rejected the **Claude Sonnet 5.5** reply. **Hy4** missed the exact color sequence. The instructions have been adjusted, but these routes still need live retesting. This language update did not repeat paid tests.
+- The previous Windows image test passed on 16 of 18 routes. The protocol rejected the **Claude Sonnet 5.5** reply. **Hy4** missed the exact color sequence. The instructions have been adjusted, but these routes still need live retesting. No new paid tests were run for this patch.
 - A clean Windows profile passed installation, sign-in, automatic provider registration and manual aggregation confirmation. Final catalog generation still needs to be tested in a fresh environment with Codex signed in. An existing installation listed all 18 routes after restart.
 - Vision means image input. It does not guarantee image generation or audio and video support. Public summaries and their display depend on the provider and Codex.
 
