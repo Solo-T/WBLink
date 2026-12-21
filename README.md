@@ -1,109 +1,63 @@
 <div align="center">
 
-<img src="assets/WBLink.png" width="92" alt="WBLink">
+<img src="assets/WBLink.png" width="64" alt="">
 
 # WBLink
 
-**简体中文**　·　[English](README.en.md)
+**简体中文** · [English](README.en.md)
 
-**在 Codex 的模型选择器里，直接使用 CodeBuddy 账号中的模型。**
+**在 Codex 里使用 CodeBuddy 模型，保留原来的默认线路。**
+
+免填 API Key，免配数据库，无需手动搭建 Python 环境。
 
 [![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)
-[![1.6.5 正式](https://img.shields.io/badge/v1.6.5-正式-00866b?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)
-[![下载在线安装器](https://img.shields.io/badge/下载-在线安装器%20·%200.83%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe)
+[![正式版 1.6.5](https://img.shields.io/badge/v1.6.5-%E6%AD%A3%E5%BC%8F-087769?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)
+[![下载 Online.exe](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Online.exe%20%C2%B7%200.83%20MiB-006b55?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe)
 
-[下载 Windows 版](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe)　·　[安装教程](#安装教程)　·　[常见问题](FAQ.md)　·　[更新日志](https://github.com/Solo-T/WBLink/releases)　·　[提交反馈](https://github.com/Solo-T/WBLink/issues)
+[**下载 Windows 版**](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe) · [三步上手](#安装教程) · [完整教程](GUIDE.md) · [常见问题](FAQ.md) · [更新日志](CHANGELOG.md)
 
 </div>
 
-WBLink 是一个常驻 Windows 托盘的小助手。它把 [CodeBuddy Code CLI](https://www.codebuddy.cn/docs/cli/overview) 的模型登记到 [CC Switch](https://github.com/farion1231/cc-switch) 的 Codex 聚合列表。你可以保留当前默认供应商，在需要时选择带 **（WBLink）** 后缀的模型。
+![示意图，在 Codex 选择带 WBLink 后缀的模型，右侧为 Python 问答示例](assets/codex-demo.png)
 
-例如，你可以在 Codex 里让一个模型读报错截图，再开一个对话选另一个模型审查修复方案。文件修改、命令执行和审批仍由 Codex 管理。无需安装 WorkBuddy 桌面客户端，也不用手动填写这条线路的 API 地址或密钥。
+## 为什么用 WBLink？
+
+- **双击安装，托盘常驻。** 自动准备 [CodeBuddy Code CLI](https://www.codebuddy.cn/docs/cli/overview)，协助安装 [CC Switch](https://github.com/farion1231/cc-switch)。无需手填 API 地址，也不用装 WorkBuddy 桌面端。
+- **随时切回原线路。** 需要 CodeBuddy 时，选带 `（WBLink）` 后缀的模型。选回原模型即可切回。要移除接入，使用 **设置 → 撤销接入**。
+- **按需选模型，看得见用量。** 从 18 条推荐线路中勾选账号可用的模型，也能添加扩展模型。图文标记提示是否支持图片输入。按模型比较已报积分、请求成功率、首字耗时中位数和最近请求。
+- **在本机转发。** WBLink 在你的电脑上运行，项目方不设中转服务器。文件修改、命令执行和审批仍由 Codex 管理。
 
 > [!IMPORTANT]
-> **1.6.5 是 Windows x64 正式版。** 需要先安装并登录 Codex。首次启用聚合需要在 CC Switch 中确认。模型可用性、权限与积分结算以你的 CodeBuddy 账号为准。[查看已知限制](#已知限制)
-
-![WBLink 首页显示四项接入状态，模型页可以滚动勾选并同步](assets/overview.png)
-
-## 1.6.5 修复最小化后面板无法还原
-
-- 点最小化后，单击系统托盘里的 WBLink 图标，或双击桌面快捷方式，即可还原同一个窗口。右上角 × 仍会把窗口收进托盘。
-- 如果旧版面板已经打不开，请等任务完成，右键托盘图标选 **退出 WBLink**，然后运行 **1.6.5 安装器**。无需卸载或重新配置 CC Switch。
-- 如果面板能打开，请用 **设置 → 检查更新 → 下载更新 → 重启更新**。
-
-## 外观与模型
-
-**设置 → 外观** 可切换浅色和深色，默认浅色。**模型 → 刷新** 重读 CodeBuddy CLI 的本机目录。请核对不可用的模型后再同步到 CC Switch，重开 Codex 刷新旧名称。
-
-## 界面语言
-
-在 **设置 → 语言** 选择「跟随系统」「简体中文」或「English」。首次运行时，中文 Windows 默认显示简体中文，其他系统语言默认显示英语。切换立即生效，重新打开后仍会记住选择。此设置只改变 WBLink 的显示语言，不修改模型、会话或其他应用的语言。
-
-手动升级时，先等任务结束，在设置中点 **退出 WBLink 并停止服务**，再运行下方任意一个新版安装包。只关窗口会保留后台服务。
-
-## 选择安装包
-
-| 文件 | 适合谁 |
-| --- | --- |
-| **[Online.exe · 0.83 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe)** | 推荐。双击一个文件，安装时从官网下载 Python 和 Node.js 运行环境。 |
-| [Setup.exe · 46.47 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Setup.exe) | 下载运行环境不顺利时使用。已包含 Python 和 Node.js，首次安装 CodeBuddy、补齐其他依赖和登录仍需联网。 |
-
-两种安装包功能相同，任选一个即可。GitHub 自动生成的 **Source code** 压缩包只有本仓库的文档和图片，无法启动 WBLink。
+> **模型请求发往哪里？**  
+> 本机 Codex → CC Switch → WBLink → CodeBuddy Code CLI → CodeBuddy 云端服务。  
+> 提示词、上下文、附件和工具结果可能离开电脑。请只发送获准共享的内容，调用可能消耗积分。
 
 <details>
-<summary>如何校验安装包？</summary>
+<summary><strong>安全与隐私 · 源码未公开 · Windows 安装器尚未签名</strong></summary>
 
-本版 EXE 尚未进行 Windows 代码签名。请从本仓库的 [Releases](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5) 下载。在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/SHA256SUMS.txt) 中对应文件的摘要逐字比对。不一致时请勿运行。
-
-```powershell
-Get-FileHash .\WBLink-1.6.5-Windows-x64-*.exe -Algorithm SHA256
-```
-
-`WBLink-Windows-x64.json` 是软件更新用的签名清单，无需手动安装。
+登录由 CodeBuddy 处理。WBLink 读取本机 CLI 模型目录并在本地记录用量。安装依赖、检查更新也会联网。软件更新清单已单独签名。[查看安装包校验方法和数据说明](GUIDE.md#安全与隐私)。
 
 </details>
 
 ## 安装教程
 
-### 1. 先确认 Codex 能用
+1. **先登录 Codex。** 在 Windows x64 上确认原模型可用，准备好有 CodeBuddy CLI 使用权限的账号。
+2. **运行[在线安装器](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe)。** 按首页提示准备好 CC Switch，登录 CodeBuddy。若提示首次确认，在 CC Switch 的 **Codex → 聚合** 添加 WBLink，保留原默认供应商。
+3. **重开 Codex。** WBLink 首页显示同步数量后，新建对话，选择带 `（WBLink）` 后缀的模型。保持 WBLink 与 CC Switch 在后台运行。
 
-打开 Windows 上的 Codex，登录并确认能看到原来的模型。准备一个有权使用 CodeBuddy Code CLI 的账号。已有 CC Switch 的用户可以继续使用原有配置，本版按 **CC Switch 4.0.59** 验证。
+下载 Python 或 Node.js 不顺利时，可用内含运行环境的 [Setup.exe · 46.47 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Setup.exe)。首次配置和登录仍需联网。[完整图文教程](GUIDE.md) · [校验安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)
 
-### 2. 双击 WBLink，按首页提示完成准备
+## 功能预览
 
-1. 运行下载的 EXE，确认安装。首次启动会联网准备 CodeBuddy。
-2. 如果尚未安装 CC Switch，点 **安装 CC Switch**，完成安装向导并启动一次。已有安装时点 **打开 CC Switch**。缺少运行库时按安装器提示完成安装。
-3. 回到 WBLink，点 **登录 CodeBuddy**，在官方窗口完成授权。等首页的 CodeBuddy 一栏显示已检测到账号目录。
+**首页和模型** · 查看接入进度，勾选需要同步的模型。
 
-### 3. 首次确认 CC Switch 聚合
+![首页接入状态与模型勾选](assets/overview.png)
 
-WBLink 会自动登记供应商和已勾选的模型。如果首页已经显示「已同步」，直接进入下一步。看到「等待首次聚合确认」时，在 CC Switch 里完成以下操作。
+**用量和设置** · 按模型查看请求结果，切换外观，管理软件更新。
 
-| 位置 | 操作 | 如何确认 |
-| --- | --- | --- |
-| 左侧 **Codex → 聚合** | 找到「可添加」里的 WBLink，点右侧 **＋** | WBLink 移到「已添加」，旁边显示模型数量 |
-| 页面右上角 | 点 **切换到聚合模式** | 弹出默认供应商确认框 |
-| 默认供应商 | 保留原来的选择。原来使用官方账号时选 **OpenAI Official**，再确认 | 顶部显示聚合模式，WBLink 是成员 |
-| WBLink 首页 | 等待 CC Switch 生成目录 | 最后一项显示已同步的模型数量 |
+![用量统计与设置](assets/usage.png)
 
-**不要把 WBLink 设成默认供应商。** 若 CC Switch 提示读取不到模型列表，请先检查 Codex 登录和原供应商的模型目录。[详细排查](FAQ.md) · [CC Switch 聚合指南](https://github.com/farion1231/cc-switch/blob/v4.0.59/docs/guides/aggregation-mode-guide-zh.md)
-
-### 4. 在 Codex 选择模型
-
-如果 Codex 正在运行，保存工作并彻底退出后再打开。新建对话，展开模型选择器，选择例如 **GPT-6.2-Sol（WBLink）**。可以先发一个不包含项目资料的小问题，确认收到回复后，再到 WBLink 的 **用量 → 最近请求** 查看结果。实际发送消息可能消耗积分。
-
-> 关闭 WBLink 窗口会隐藏到托盘。使用这些模型时，请保持 WBLink 和 CC Switch 运行。
-
-## 日常使用
-
-| 想做什么 | 在哪里操作 |
-| --- | --- |
-| 只保留常用模型 | **模型** → 滚动勾选 → **同步到 CC Switch**。可点「恢复默认」后再同步。目录变更后按提示重开 Codex。 |
-| 查看适用场景和倍率 | **模型** → 查看名称下方的用途、限制和图文标记。右侧倍率取自账号目录，不能直接换算成单次费用。 |
-| 看积分、响应速度和失败记录 | **用量** → 按模型筛选，查看已报积分、成功率、首字中位数和最近请求。 |
-| 更新或开机启动 | **设置** → 检查更新、自动下载更新或登录 Windows 后自启动。内置更新跟踪正式版，校验通过后在下次启动时安装。 |
-| 暂时停止服务 | **设置 → 退出 WBLink 并停止服务**。这会保留接入配置。 |
-| 恢复原来的模型列表 | 先把默认模型和子代理切回原线路，再点 **设置 → 撤销接入**。详见[撤销步骤](FAQ.md#如何安全撤销接入)。 |
+*预览采用 WBLink 1.6.3 界面和示例数据，模型与费用以你的账号为准。*
 
 <details>
 <summary><strong>查看推荐的 18 条线路，实际以账号目录为准</strong></summary>
@@ -123,30 +77,16 @@ WBLink 会自动登记供应商和已勾选的模型。如果首页已经显示�
 </details>
 
 <details>
-<summary><strong>查看用量和设置界面</strong></summary>
-
-![本机用量统计、检查更新、重新登录、撤销接入与退出服务](assets/usage.png)
-
-</details>
-
-页面预览由 1.6.3 界面配合示例数据生成，数值仅用于展示布局。
-
-## 已知限制
+<summary><strong>已知限制与测试范围</strong></summary>
 
 - 1.6.0 的 Windows 测试中，18 条线路均可见，16 条通过严格识图检查。**Claude Sonnet 5.5** 的回复被协议层拒绝，**Hy4** 的结果未通过五色顺序匹配。已调整图文指令，1.6.5 未重跑付费识图。
 - 全新环境已验证安装、登录、自动登记和手动确认聚合。测试环境缺少已登录的 Codex，尚未在同一全新环境验证到最终目录生成。已有 Codex 的主机重启后能列出 18 条线路。
 - 图片输入取决于模型支持。请勿把图文标记理解为支持生成图片、音频或视频。公开摘要和展开方式取决于上游输出与 Codex 客户端。
 
-## 数据与费用
+</details>
 
-WBLink 是独立第三方工具。产品和模型名仅用于说明兼容性，不代表官方背书，也不包含第三方账号授权。接入前请核对[腾讯云代码助手软件许可及服务协议](https://www.codebuddy.cn/agreement/)第 6.5、8.2 条和所在单位的数据政策。权限不明确时请先向服务方确认。
+## 帮助与反馈
 
-WBLink 读取本机 CLI 模型目录，在 `%LOCALAPPDATA%\WBLink\usage.jsonl` 记录时间、请求 ID、模型、上报积分和耗时等用量信息。检查更新会访问 GitHub。请妥善保管账号目录。[CLI](https://www.codebuddy.cn/docs/cli/overview) 和 [CC Switch](https://github.com/farion1231/cc-switch/blob/v4.0.59/LICENSE) 单独安装，分别适用其自身条款。安装目录的 `Licenses` 和 `python/LICENSE.txt` 保留 Node.js、npm、WebView2 SDK、Python 等第三方许可。
+[安装与使用](GUIDE.md) · [故障排查](FAQ.md) · [版本记录](CHANGELOG.md) · [提交问题](https://github.com/Solo-T/WBLink/issues)
 
-选用带后缀的模型时，相关提示词、上下文、附件和工具结果会经本地服务交给 CodeBuddy 处理。请先确认你有权向该服务发送这些内容。WBLink 不提供账号、额度或免费调用承诺。
-
-用量页按本机收到的回执统计。后台采样和重复提交拦截不能保证所有任务只产生一次计费，工具回合或主动重发都可能产生新请求。最终费用请查看 CodeBuddy 账单。
-
----
-
-WBLink 是独立第三方工具，与 OpenAI、腾讯及 CC Switch 团队无官方隶属关系。本仓库用于分发 Windows 安装包、使用文档和收集反馈。遇到问题请[提交 Issue](https://github.com/Solo-T/WBLink/issues)，提交前请移除密钥、登录信息和项目内容。
+Issue 公开可见。提交前请移除密钥、账号信息和项目内容。WBLink 是独立第三方工具，与 OpenAI、腾讯及 CC Switch 团队无官方隶属关系。

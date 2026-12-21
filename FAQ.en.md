@@ -2,25 +2,21 @@
 
 # Troubleshooting WBLink
 
-[Home](README.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
+[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
-## 1.6.5 restores the minimized window
+[Installation](#installation) · [Sign-in and aggregation](#sign-in-and-aggregation) · [Requests and updates](#requests-and-updates) · [Disconnect](#disconnect)
 
-- Click the WBLink tray icon or double-click the desktop shortcut to restore the same window. Clicking × still hides it in the tray.
-- If the old window will not reopen, finish active tasks, right-click the tray icon, choose **Quit WBLink** and run the **1.6.5 installer**. Keep your existing installation and CC Switch settings.
-- If the window still opens, choose **Settings → Check now → Download → Restart to update**.
+## The tray icon is present but the window is missing
 
-## 1.6.4 fixes reopening after End task
+Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5). Keep your existing CC Switch configuration.
 
-Ending WBLink in Task Manager could leave the local service running. Once active work finishes, the service now releases the port if its launcher has exited. Minimizing or clicking × still keeps WBLink in the tray.
+## Port in use after End task
 
-- **Already seeing “Port in use”?** For a standard 1.6.3 installation, finish active tasks and run the 1.6.4 installer directly. It checks the old launcher, installation path and ownership of both local ports before asking an orphaned service to quit. Leave other Python processes alone.
-- **Still able to open WBLink?** Choose **Settings → Check now → Download → Restart to update**. For a manual install, first quit any running older version from the tray.
-- If the warning persists, save your work and restart Windows. Check for other applications using port 18527 if necessary.
+Check for an older WBLink instance in the tray. Quit it once work finishes. For an orphaned service from a standard 1.6.3 installation, the current installer can request a clean shutdown after verifying ownership. Leave other Python processes alone. Save your work and restart Windows if needed. A persistent conflict may mean another application is using port 18527.
 
 ## Home still shows Pending after setup
 
-If Home reports both a catalog mismatch and external provider edits, update WBLink to 1.6.2 or later. Keep the CC Switch proxy running while Home refreshes. WBLink can repair known catalog regeneration changes when the provider settings are equivalent.
+If Home reports both a catalog mismatch and external provider edits, install the current stable release. Keep the CC Switch proxy running while Home refreshes. WBLink can repair known catalog regeneration changes when the provider settings are equivalent.
 
 If the warning remains, check your original default provider, WBLink membership and any manual edits to provider settings or model lists. Keep your configuration. Share only version numbers and redacted messages in a report. Never upload databases, tokens or sign-in files.
 
@@ -61,13 +57,13 @@ Open **Settings → Language** (设置 → 语言). Choose **English**, **简体
 
 If this still fails, use **Settings → Diagnostics**. Keep your CC Switch database and Codex configuration intact.
 
-**A model cannot be selected.** Access depends on your account and the current catalog. Missing input limits can also disable a model. **Reset defaults** changes the selection. Click **Sync to CC Switch** to apply it.
+**A model cannot be selected.** Access depends on your account and the current catalog. Missing input limits can also disable a model. **Reset** changes the selection. Click **Sync to CC Switch** to apply it.
 
 ## Requests and updates
 
 **No reply.** Confirm both apps are running. Check **Usage → Recent requests** for a receipt before resending. Submitting again may incur a new charge.
 
-**Credits and success rate differ.** Success rate counts completed requests and does not measure answer quality. A failed response can still incur a charge, and a complex task can use more than one call. Missing credit values are marked **Not reported**. Refer to your CodeBuddy bill.
+**Credits and success rate differ.** Success rate excludes canceled requests and does not measure answer quality. A failed response can still incur a charge, and a complex task can use more than one call. Missing credit values are marked **Not reported**. Refer to your CodeBuddy bill.
 
 **No reasoning summary.** Public summaries depend on the model and the Codex interface. A missing expand button does not necessarily indicate failure.
 

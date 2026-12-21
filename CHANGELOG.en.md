@@ -1,0 +1,31 @@
+[简体中文](CHANGELOG.md) · **English**　|　[Home](README.en.md) · [Guide](GUIDE.en.md) · [All releases](https://github.com/Solo-T/WBLink/releases)
+
+# WBLink changelog
+
+## [1.6.5](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5) · Restore from the tray
+
+- Fixed a window that could stay minimized after clicking the tray icon or launching the desktop shortcut. Clicking × still hides the window in the tray.
+- If the old panel is inaccessible, finish active tasks, quit from the tray and run the new installer. Otherwise choose **Settings → Check now → Download → Restart to update**.
+
+## [1.6.4](https://github.com/Solo-T/WBLink/releases/tag/v1.6.4) · Recovery after End task
+
+- The background service releases its port after active tasks finish if the launcher exits unexpectedly.
+- The installer checks ownership before asking an orphaned service from a standard 1.6.3 installation to quit.
+
+## [1.6.3](https://github.com/Solo-T/WBLink/releases/tag/v1.6.3) · Model catalog and appearance
+
+- The new window waits for the old window to exit during an update. Codex shows one `（WBLink）` suffix.
+- Model names and order follow the last complete local CodeBuddy CLI catalog. **Models → Reload** rereads it. Review unavailable models before syncing.
+- Added an independent W icon and **Settings → Appearance**. Light is the default. Your choice of light or dark persists across restarts.
+
+## [1.6.2](https://github.com/Solo-T/WBLink/releases/tag/v1.6.2) · Home status
+
+- Fixed false warnings when CC Switch reformatted configuration. Home refreshes after aggregation and clears outdated restart prompts when Codex restarts.
+
+## [1.6.1](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1) · Language
+
+- **Settings → Language** supports System default, Simplified Chinese and English. System default uses Simplified Chinese on Chinese Windows and English otherwise. Changes apply immediately and persist locally without changing models or conversations.
+
+## [1.6.0](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0) · Windows preview
+
+- Introduced the Windows tray app, CC Switch setup, model selection and local usage statistics.

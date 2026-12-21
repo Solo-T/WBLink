@@ -1,0 +1,31 @@
+**简体中文** · [English](CHANGELOG.en.md)　|　[首页](README.md) · [完整教程](GUIDE.md) · [全部发行版本](https://github.com/Solo-T/WBLink/releases)
+
+# WBLink 更新日志
+
+## [1.6.5](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5) · 托盘窗口还原
+
+- 修复最小化后单击托盘图标或双击桌面快捷方式仍看不到面板的问题。点 × 继续隐藏到托盘。
+- 旧版无法打开时，等任务完成，右键托盘退出，再运行新安装器。可正常打开时，用 **设置 → 检查更新 → 下载更新 → 重启更新**。
+
+## [1.6.4](https://github.com/Solo-T/WBLink/releases/tag/v1.6.4) · 强退恢复
+
+- 在任务管理器结束窗口进程后，后台会等正在进行的任务完成再释放端口。
+- 安装器能识别标准安装的 1.6.3 遗留服务，核对归属后请求正常退出。
+
+## [1.6.3](https://github.com/Solo-T/WBLink/releases/tag/v1.6.3) · 模型目录和外观
+
+- 重启更新时，新窗口会等待旧窗口退出。Codex 中的模型名统一保留一个 `（WBLink）` 后缀。
+- 模型页采用 CodeBuddy CLI 最近写入本机的完整目录，沿用其名称与顺序。**模型 → 刷新** 重读目录。同步前请核对不可用的线路。
+- 新增独立的 W 图标。**设置 → 外观** 可选浅色或深色，默认浅色，重开后保留选择。
+
+## [1.6.2](https://github.com/Solo-T/WBLink/releases/tag/v1.6.2) · 首页状态
+
+- 修复 CC Switch 重新排版配置引起的误报，聚合完成后刷新首页。重开 Codex 后清除过期的重启提示。
+
+## [1.6.1](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1) · 界面语言
+
+- **设置 → 语言** 支持跟随系统、简体中文和 English。跟随系统时，中文 Windows 使用简体中文，其他系统语言使用英语。切换立即生效并保存在本机，不改变模型或会话。
+
+## [1.6.0](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0) · Windows 预发布版
+
+- 提供 Windows 托盘窗口、CC Switch 接入、模型勾选和本机用量统计。
