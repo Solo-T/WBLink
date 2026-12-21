@@ -4,6 +4,12 @@
 
 [Home](README.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
+## 1.6.5 restores the minimized window
+
+- Click the WBLink tray icon or double-click the desktop shortcut to restore the same window. Clicking × still hides it in the tray.
+- If the old window will not reopen, finish active tasks, right-click the tray icon, choose **Quit WBLink** and run the **1.6.5 installer**. Keep your existing installation and CC Switch settings.
+- If the window still opens, choose **Settings → Check now → Download → Restart to update**.
+
 ## 1.6.4 fixes reopening after End task
 
 Ending WBLink in Task Manager could leave the local service running. Once active work finishes, the service now releases the port if its launcher has exited. Minimizing or clicking × still keeps WBLink in the tray.
