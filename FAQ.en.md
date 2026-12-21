@@ -41,7 +41,7 @@ If this still fails, use **Settings → Diagnostics**. Keep your CC Switch datab
 
 **No reasoning summary.** Public summaries depend on the model and the Codex interface. A missing expand button does not necessarily indicate failure.
 
-**Update check failed.** The built-in updater looks for the latest stable release. If only prereleases are available, download them manually from [Releases](https://github.com/Solo-T/WBLink/releases).
+**Update check failed.** The built-in updater looks for the latest stable release. If the update manifest is unavailable, download the installer from [Releases](https://github.com/Solo-T/WBLink/releases).
 
 ## Disconnect
 

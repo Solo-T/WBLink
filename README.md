@@ -8,11 +8,11 @@
 
 **在 Codex 的模型选择器里，直接使用 CodeBuddy 账号中的模型。**
 
-[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0)
-[![1.6.0 预发布](https://img.shields.io/badge/v1.6.0-预发布-b45309?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0)
-[![下载在线安装器](https://img.shields.io/badge/下载-在线安装器%20·%201.09%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1)
+[![1.6.1 正式](https://img.shields.io/badge/v1.6.1-正式-00866b?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1)
+[![下载在线安装器](https://img.shields.io/badge/下载-在线安装器%20·%201.11%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)
 
-[下载 Windows 版](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe)　·　[安装教程](#安装教程)　·　[常见问题](FAQ.md)　·　[更新日志](https://github.com/Solo-T/WBLink/releases)　·　[提交反馈](https://github.com/Solo-T/WBLink/issues)
+[下载 Windows 版](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)　·　[安装教程](#安装教程)　·　[常见问题](FAQ.md)　·　[更新日志](https://github.com/Solo-T/WBLink/releases)　·　[提交反馈](https://github.com/Solo-T/WBLink/issues)
 
 </div>
 
@@ -21,7 +21,7 @@ WBLink 是一个常驻 Windows 托盘的小助手。它把 [CodeBuddy Code CLI](
 例如，你可以在 Codex 里让一个模型读报错截图，再开一个对话选另一个模型审查修复方案。文件修改、命令执行和审批仍由 Codex 管理。无需安装 WorkBuddy 桌面客户端，也不用手动填写这条线路的 API 地址或密钥。
 
 > [!IMPORTANT]
-> **当前可下载 Windows x64 预发布版 1.6.0（中文）。1.6.1 双语版的安装包正在准备中。** 需要先安装并登录 Codex。首次启用聚合需要在 CC Switch 中确认。模型可用性、权限与积分结算以你的 CodeBuddy 账号为准。[查看已知限制](#已知限制)
+> **1.6.1 是 Windows x64 正式版。** 需要先安装并登录 Codex。首次启用聚合需要在 CC Switch 中确认。模型可用性、权限与积分结算以你的 CodeBuddy 账号为准。[查看已知限制](#已知限制)
 
 ![WBLink 首页显示四项接入状态，模型页可以滚动勾选并同步](assets/overview.png)
 
@@ -35,18 +35,18 @@ WBLink 是一个常驻 Windows 托盘的小助手。它把 [CodeBuddy Code CLI](
 
 | 文件 | 适合谁 |
 | --- | --- |
-| **[Online.exe · 1.09 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe)** | 推荐。双击一个文件，安装时从官网下载 Python 和 Node.js 运行环境。 |
-| [Setup.exe · 46.73 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Setup.exe) | 下载运行环境不顺利时使用。已包含 Python 和 Node.js，首次安装 CodeBuddy、补齐其他依赖和登录仍需联网。 |
+| **[Online.exe · 1.11 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)** | 推荐。双击一个文件，安装时从官网下载 Python 和 Node.js 运行环境。 |
+| [Setup.exe · 46.75 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Setup.exe) | 下载运行环境不顺利时使用。已包含 Python 和 Node.js，首次安装 CodeBuddy、补齐其他依赖和登录仍需联网。 |
 
 两种安装包功能相同，任选一个即可。GitHub 自动生成的 **Source code** 压缩包只有本仓库的文档和图片，无法启动 WBLink。
 
 <details>
 <summary>如何校验安装包？</summary>
 
-本版 EXE 尚未进行 Windows 代码签名。请从本仓库的 [Releases](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0) 下载。在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/SHA256SUMS.txt) 中对应文件的摘要逐字比对。不一致时请勿运行。
+本版 EXE 尚未进行 Windows 代码签名。请从本仓库的 [Releases](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1) 下载。在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/SHA256SUMS.txt) 中对应文件的摘要逐字比对。不一致时请勿运行。
 
 ```powershell
-Get-FileHash .\WBLink-1.6.0-Windows-x64-*.exe -Algorithm SHA256
+Get-FileHash .\WBLink-1.6.1-Windows-x64-*.exe -Algorithm SHA256
 ```
 
 `WBLink-Windows-x64.json` 是软件更新用的签名清单，无需手动安装。
@@ -91,7 +91,7 @@ WBLink 会自动登记供应商和已勾选的模型。如果首页已经显示�
 | 只保留常用模型 | **模型** → 滚动勾选 → **同步到 CC Switch**。可点「恢复默认」后再同步。目录变更后按提示重开 Codex。 |
 | 查看适用场景和倍率 | **模型** → 查看名称下方的用途、限制和图文标记。右侧倍率取自账号目录，不能直接换算成单次费用。 |
 | 看积分、响应速度和失败记录 | **用量** → 按模型筛选，查看已报积分、成功率、首字中位数和最近请求。 |
-| 更新或开机启动 | **设置** → 检查更新、自动下载更新或登录 Windows 后自启动。内置更新跟踪正式版，预发布版请到 Releases 手动下载。 |
+| 更新或开机启动 | **设置** → 检查更新、自动下载更新或登录 Windows 后自启动。内置更新跟踪正式版，校验通过后在下次启动时安装。 |
 | 暂时停止服务 | **设置 → 退出 WBLink 并停止服务**。这会保留接入配置。 |
 | 恢复原来的模型列表 | 先把默认模型和子代理切回原线路，再点 **设置 → 撤销接入**。详见[撤销步骤](FAQ.md#如何安全撤销接入)。 |
 

@@ -45,7 +45,7 @@
 
 **为什么看不到思考摘要？** 公开摘要是否可用取决于模型返回内容和 Codex 的展示方式。没有摘要、没有展开按钮不一定表示请求失败。
 
-**检查更新失败。** 内置更新读取 GitHub 上最新的正式发行版。只有预发布版时，请从 [Releases](https://github.com/Solo-T/WBLink/releases) 手动下载。
+**检查更新失败。** 内置更新读取 GitHub 上最新的正式发行版。如果无法访问更新清单，可从 [Releases](https://github.com/Solo-T/WBLink/releases) 手动下载。
 
 ## 如何安全撤销接入
 

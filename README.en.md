@@ -8,11 +8,11 @@
 
 **Use your CodeBuddy models from the Codex model picker.**
 
-[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0)
-[![v1.6.0 preview](https://img.shields.io/badge/v1.6.0-Preview-b45309?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0)
-[![Download online installer](https://img.shields.io/badge/Download-1.09%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1)
+[![v1.6.1 stable](https://img.shields.io/badge/v1.6.1-Stable-00866b?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1)
+[![Download online installer](https://img.shields.io/badge/Download-1.11%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)
 
-[Download for Windows](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe) · [Setup](#setup) · [FAQ](FAQ.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
+[Download for Windows](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe) · [Setup](#setup) · [FAQ](FAQ.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
 </div>
 
@@ -21,7 +21,7 @@ WBLink is a Windows tray app that connects your [CodeBuddy Code CLI](https://www
 For example, ask one model about an error screenshot and open another chat to review your fix. Codex still handles tools, commands, file edits and approvals. You do not need the WorkBuddy desktop client or a manually configured API key for this connection.
 
 > [!IMPORTANT]
-> **The current Windows x64 download is the 1.6.0 preview (Chinese only). The bilingual 1.6.1 installers are pending publication.** Install and sign in to Codex first. You may need to confirm aggregation in CC Switch. Your CodeBuddy account determines model access and charges. [Known limitations](#known-limitations)
+> **WBLink 1.6.1 is a stable release for Windows x64.** Install and sign in to Codex first. You may need to confirm aggregation in CC Switch. Your CodeBuddy account determines model access and charges. [Known limitations](#known-limitations)
 
 ![WBLink Home and Models screens](assets/overview.en.png)
 
@@ -35,18 +35,18 @@ Choose **Settings → Language** (设置 → 语言) to switch between **System 
 
 | File | When to use it |
 | --- | --- |
-| **[Online.exe · 1.09 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe)** | Recommended. Downloads Python and Node.js from their official sites during setup. |
-| [Setup.exe · 46.73 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Setup.exe) | Includes both runtimes. First-time CodeBuddy setup, missing dependencies and sign-in still require internet access. |
+| **[Online.exe · 1.11 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)** | Recommended. Downloads Python and Node.js from their official sites during setup. |
+| [Setup.exe · 46.75 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Setup.exe) | Includes both runtimes. First-time CodeBuddy setup, missing dependencies and sign-in still require internet access. |
 
 Both packages provide the same features. GitHub’s **Source code** archives contain only public documentation and images.
 
 <details>
 <summary>Verify your download</summary>
 
-The EXEs are not Windows code-signed. Download from this repository’s [release page](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0). Run this command in your downloads folder and compare the result with the matching entry in [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/SHA256SUMS.txt). Do not run files with mismatched hashes.
+The EXEs are not Windows code-signed. Download from this repository’s [release page](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1). Run this command in your downloads folder and compare the result with the matching entry in [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/SHA256SUMS.txt). Do not run files with mismatched hashes.
 
 ```powershell
-Get-FileHash .\WBLink-1.6.0-Windows-x64-*.exe -Algorithm SHA256
+Get-FileHash .\WBLink-1.6.1-Windows-x64-*.exe -Algorithm SHA256
 ```
 
 The app uses the signed `WBLink-Windows-x64.json` update manifest automatically.
@@ -90,7 +90,7 @@ Keep both WBLink and CC Switch running. Closing the WBLink window minimizes it t
 | Choose models | Scroll through **Models**, tick your choices, then click **Sync to CC Switch**. To restore the preset selection click **Reset defaults** and sync again. Restart Codex when prompted. |
 | Compare options | Each model lists suggested tasks, limitations, input type and its account rate when available. A multiplier is not a per-request cost. |
 | Review usage | Filter **Usage** by model to check reported credits, success rate, median time to first token and recent requests. |
-| Update | In **Settings**, check for updates or enable automatic downloads. The updater follows stable releases. Download previews manually from Releases. |
+| Update | In **Settings**, check for updates or enable automatic downloads. The updater follows stable releases. Verified downloads are installed on the next launch. |
 | Stop temporarily | **Settings → Quit WBLink and stop service** keeps your configuration. |
 | Remove the integration | Move your default and subagent models back to other providers, then choose **Settings → Disconnect**. [Full instructions](FAQ.en.md#disconnect) |
 
