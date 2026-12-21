@@ -4,13 +4,15 @@
 
 # WBLink
 
+**简体中文**　·　[English](README.en.md)
+
 **在 Codex 的模型选择器里，直接使用 CodeBuddy 账号中的模型。**
 
-[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0)
-[![1.6.0 预发布](https://img.shields.io/badge/v1.6.0-预发布-b45309?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0)
-[![下载在线安装器](https://img.shields.io/badge/下载-在线安装器%20·%201.09%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1)
+[![1.6.1 预发布](https://img.shields.io/badge/v1.6.1-预发布-b45309?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1)
+[![下载在线安装器](https://img.shields.io/badge/下载-在线安装器%20·%201.11%20MiB-007b63?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)
 
-[下载 Windows 版](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe)　·　[安装教程](#安装教程)　·　[常见问题](FAQ.md)　·　[更新日志](https://github.com/Solo-T/WBLink/releases)　·　[提交反馈](https://github.com/Solo-T/WBLink/issues)
+[下载 Windows 版](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)　·　[安装教程](#安装教程)　·　[常见问题](FAQ.md)　·　[更新日志](https://github.com/Solo-T/WBLink/releases)　·　[提交反馈](https://github.com/Solo-T/WBLink/issues)
 
 </div>
 
@@ -19,26 +21,32 @@ WBLink 是一个常驻 Windows 托盘的小助手。它把 [CodeBuddy Code CLI](
 例如，你可以在 Codex 里让一个模型读报错截图，再开一个对话选另一个模型审查修复方案。文件修改、命令执行和审批仍由 Codex 管理。无需安装 WorkBuddy 桌面客户端，也不用手动填写这条线路的 API 地址或密钥。
 
 > [!IMPORTANT]
-> **1.6.0 是 Windows x64 预发布版。** 需要先安装并登录 Codex。首次启用聚合需要在 CC Switch 中确认。模型可用性、权限与积分结算以你的 CodeBuddy 账号为准。[查看已知限制](#已知限制)
+> **1.6.1 是 Windows x64 预发布版。** 需要先安装并登录 Codex。首次启用聚合需要在 CC Switch 中确认。模型可用性、权限与积分结算以你的 CodeBuddy 账号为准。[查看已知限制](#已知限制)
 
 ![WBLink 首页显示四项接入状态，模型页可以滚动勾选并同步](assets/overview.png)
+
+## 1.6.1 新增语言切换
+
+在 **设置 → 语言** 选择「跟随系统」「简体中文」或「English」。首次运行时，中文 Windows 默认显示简体中文，其他系统语言默认显示英语。切换立即生效，重新打开后仍会记住选择。此设置只改变 WBLink 的显示语言，不修改模型、会话或其他应用的语言。
+
+从 1.6.0 升级时，先等任务结束，在设置中点 **退出 WBLink 并停止服务**，再运行下方任意一个新版安装包。只关窗口会保留后台服务。
 
 ## 选择安装包
 
 | 文件 | 适合谁 |
 | --- | --- |
-| **[Online.exe · 1.09 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Online.exe)** | 推荐。双击一个文件，安装时从官网下载 Python 和 Node.js 运行环境。 |
-| [Setup.exe · 46.73 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/WBLink-1.6.0-Windows-x64-Setup.exe) | 下载运行环境不顺利时使用。已包含 Python 和 Node.js，首次安装 CodeBuddy、补齐其他依赖和登录仍需联网。 |
+| **[Online.exe · 1.11 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Online.exe)** | 推荐。双击一个文件，安装时从官网下载 Python 和 Node.js 运行环境。 |
+| [Setup.exe · 46.75 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/WBLink-1.6.1-Windows-x64-Setup.exe) | 下载运行环境不顺利时使用。已包含 Python 和 Node.js，首次安装 CodeBuddy、补齐其他依赖和登录仍需联网。 |
 
 两种安装包功能相同，任选一个即可。GitHub 自动生成的 **Source code** 压缩包只有本仓库的文档和图片，无法启动 WBLink。
 
 <details>
 <summary>如何校验安装包？</summary>
 
-本版 EXE 尚未进行 Windows 代码签名。请从本仓库的 [Releases](https://github.com/Solo-T/WBLink/releases/tag/v1.6.0) 下载。在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.0/SHA256SUMS.txt) 中对应文件的摘要逐字比对。不一致时请勿运行。
+本版 EXE 尚未进行 Windows 代码签名。请从本仓库的 [Releases](https://github.com/Solo-T/WBLink/releases/tag/v1.6.1) 下载。在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.1/SHA256SUMS.txt) 中对应文件的摘要逐字比对。不一致时请勿运行。
 
 ```powershell
-Get-FileHash .\WBLink-1.6.0-Windows-x64-*.exe -Algorithm SHA256
+Get-FileHash .\WBLink-1.6.1-Windows-x64-*.exe -Algorithm SHA256
 ```
 
 `WBLink-Windows-x64.json` 是软件更新用的签名清单，无需手动安装。
@@ -111,11 +119,11 @@ WBLink 会自动登记供应商和已勾选的模型。如果首页已经显示�
 
 </details>
 
-页面预览由 1.6.0 界面配合示例数据生成，数值仅用于展示布局。
+页面预览由 1.6.1 界面配合示例数据生成，数值仅用于展示布局。
 
 ## 已知限制
 
-- 最近一轮 Windows 测试中，18 条线路均可见，16 条通过严格识图检查。**Claude Sonnet 5.5** 的回复被协议层拒绝，**Hy4** 的结果未通过五色顺序匹配。已调整图文指令，尚未完成这两条的线上复验。
+- 1.6.0 的 Windows 测试中，18 条线路均可见，16 条通过严格识图检查。**Claude Sonnet 5.5** 的回复被协议层拒绝，**Hy4** 的结果未通过五色顺序匹配。已调整图文指令，1.6.1 本次只更新语言和显示，未重跑付费识图。
 - 全新环境已验证安装、登录、自动登记和手动确认聚合。测试环境缺少已登录的 Codex，尚未在同一全新环境验证到最终目录生成。已有 Codex 的主机重启后能列出 18 条线路。
 - 图片输入取决于模型支持。请勿把图文标记理解为支持生成图片、音频或视频。公开摘要和展开方式取决于上游输出与 Codex 客户端。
 

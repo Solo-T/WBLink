@@ -1,6 +1,12 @@
+**简体中文** · [English](FAQ.en.md)
+
 # WBLink 故障排查
 
 [返回首页](README.md) · [版本下载](https://github.com/Solo-T/WBLink/releases) · [反馈问题](https://github.com/Solo-T/WBLink/issues)
+
+## 切换语言
+
+在 WBLink 的 **设置 → 语言**（Settings → Language）选择简体中文、英语或跟随系统。这里的选择不改变模型回复语言。希望模型用中文回答时，请在对话中说明。
 
 ## 卡在安装阶段
 
