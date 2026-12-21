@@ -6,6 +6,10 @@
 
 [Installation](#installation) · [Sign-in and aggregation](#sign-in-and-aggregation) · [Requests and updates](#requests-and-updates) · [Disconnect](#disconnect)
 
+## Is there a Mac version?
+
+A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.5 on Windows x64.
+
 ## The tray icon is present but the window is missing
 
 Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5). Keep your existing CC Switch configuration.

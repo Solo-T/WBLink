@@ -2,6 +2,8 @@
 
 # Connect CodeBuddy to Codex on Windows
 
+**Platforms** · Windows x64 1.6.5 available · [macOS planned](#macos)
+
 **Before you start** · On Windows x64, sign in to Codex and check that your existing models appear. You need permission to use CodeBuddy Code CLI. Keep your CC Switch configuration if you have one. This guide uses CC Switch 4.0.59.
 
 [Installation](#first-run) · [Usage](#everyday-use) · [Security and privacy](#security-and-privacy) · [Disconnect](FAQ.en.md#disconnect)
@@ -58,6 +60,16 @@ Save your work and fully quit and reopen Codex. Open a new chat and select any m
 
 **Check the connection.** First check the suffix without sending a message. To test a real reply, try “How do I remove duplicates from a Python list while keeping the original order?” Then check **Usage → Recent requests**. This can cost credits. If you see no reply, check [troubleshooting](FAQ.en.md#requests-and-updates) before resending.
 
+## Switch models in the same project
+
+Suppose saving sometimes creates duplicate records. First check that you can share the relevant project content with each service, then pick a model for each task.
+
+1. **Find the cause.** In your Codex project, choose a model from your existing OpenAI provider, such as GPT-6.3 if you have access. Ask it to trace the save operation, identify possible duplicate submissions and review the proposed fix.
+2. **Add a regression test.** Save your changes and start a new chat in the same project. Choose a model marked `（WBLink）`. Try asking “Look at the current diff and add a regression test that checks that clicking Save twice creates only one record.”
+3. **Review the result.** Select your usual model again for the final review. You can leave the integration and your CC Switch default provider in place.
+
+Point the new chat to the relevant files, changes or acceptance criteria. Don’t assume it has the previous chat history. Each service tracks usage separately. WBLink’s Usage page only covers requests routed through WBLink.
+
 ## Everyday use
 
 | Task | Steps |
@@ -93,3 +105,7 @@ WBLink records usage metadata such as timestamps, request IDs, models, reported 
 Usage is based on local receipts. Blocking duplicate submissions and background samples cannot guarantee a single charge per task. Tool rounds and resubmissions may incur additional charges. Check your CodeBuddy bill for final amounts.
 
 WBLink is an independent utility. Product and model names identify compatible services. No affiliation, endorsement or third-party account rights are implied. Check the [CodeBuddy terms](https://www.codebuddy.cn/agreement/), particularly sections 6.5 and 8.2, and your organization's policies before connecting. If your permissions are unclear, confirm with the provider first.
+
+## macOS
+
+**Planned.** Only Windows x64 installers are available today. There is no Mac download or release date yet. The instructions above apply to Windows only.

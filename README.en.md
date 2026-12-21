@@ -6,9 +6,9 @@
 
 [简体中文](README.md) · **English**
 
-**Use CodeBuddy models in Codex and keep your default provider.**
+**Save your Codex quota for the tasks that matter most.**
 
-No API key to enter. No database or Python environment to set up.
+Switch between your usual Codex models and CodeBuddy models in the same project. Keep your default provider. No API key to enter.
 
 [![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)
 [![Stable 1.6.5](https://img.shields.io/badge/v1.6.5-stable-087769?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)
@@ -16,19 +16,34 @@ No API key to enter. No database or Python environment to set up.
 
 [**Download for Windows**](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe) · [Setup](#setup) · [Full guide](GUIDE.en.md) · [FAQ](FAQ.en.md) · [Changelog](CHANGELOG.en.md)
 
+Windows x64 available · macOS planned
+
 </div>
 
-![Illustration showing a model marked WBLink in Codex and a sample Python answer](assets/codex-demo.en.png)
+![In one Codex project, choose GPT-6.3 through OpenAI to trace a bug and a CodeBuddy model to write tests](assets/workflow.en.png)
 
-## Why WBLink?
+## Why I built WBLink
 
-- **Install one tray app.** WBLink prepares the [CodeBuddy Code CLI](https://www.codebuddy.cn/docs/cli/overview) and helps install [CC Switch](https://github.com/farion1231/cc-switch). No server URL to enter or WorkBuddy desktop app to install.
+I kept running low on Codex quota. I wanted to save GPT-6.3 for tricky bugs and critical code reviews. At the time, I couldn’t use GPT-6.3 in WorkBuddy, and I didn’t want to juggle two apps for one project.
+
+I built WBLink to bring the models available through CodeBuddy Code CLI into the Codex model picker using CC Switch aggregation. I can keep the project open and choose a model for each task.
+
+| Fixing one bug in the same project | My choice |
+| --- | --- |
+| Trace the cause in the logs and review the fix | GPT-6.3 through my existing OpenAI provider |
+| Write a regression test from the diff and draft release notes | A CodeBuddy model marked `（WBLink）` |
+
+This is just one way to split the work. **You choose the model manually. Each service tracks usage separately.** You need existing access to GPT-6.3 through OpenAI. Available models depend on your accounts.
+
+## Using WBLink
+
+- **Install one tray app.** No database or Python environment to set up manually. WBLink prepares the [CodeBuddy Code CLI](https://www.codebuddy.cn/docs/cli/overview) and helps install [CC Switch](https://github.com/farion1231/cc-switch). No server URL to enter or WorkBuddy desktop app to install.
 - **Keep your current setup.** Choose a model marked `（WBLink）` when you want CodeBuddy. Select your usual model to switch back. **Settings → Disconnect** removes the WBLink integration.
 - **Choose models and see usage.** Start with up to 18 recommended routes, then select others from your account catalog. Check image input support, reported credits, success rate, median time to first token and recent requests by model.
 - **Route requests locally.** WBLink runs on your PC. The project operates no relay server. Codex still manages file edits, commands and approvals.
 
 > [!IMPORTANT]
-> **Where your data goes**  
+> **Where your data goes when you select a WBLink model**  
 > Codex → CC Switch → WBLink → CodeBuddy Code CLI on your PC → CodeBuddy online service.  
 > Prompts, context, attachments and tool results may leave your PC. Share only authorized content. Calls may cost credits.
 
@@ -39,13 +54,22 @@ CodeBuddy handles sign-in. WBLink reads the CLI model catalog and writes local u
 
 </details>
 
+## Downloads
+
+| Platform | Status | Installer |
+| --- | --- | --- |
+| Windows x64 | 1.6.5 stable | [Online.exe · 0.83 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe) (recommended) or [Setup.exe · 46.47 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Setup.exe) |
+| macOS | **Planned** | No download available |
+
+Online.exe downloads Python and Node.js. If those downloads fail, use Setup.exe, which includes both runtimes. First-time setup and sign-in still require internet access.
+
 ## Setup
 
 1. **Sign in to Codex** on Windows x64. Check that your usual models are available and that your account has CodeBuddy CLI access.
 2. **Run the [online installer](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Online.exe)**. Follow **Home** to prepare CC Switch and sign in to CodeBuddy. If asked, add WBLink under **Codex → Aggregation** in CC Switch and keep your original default provider.
 3. **Reopen Codex** after WBLink shows the synced count. In a new chat, choose a model marked `（WBLink）`. Keep both tray apps running.
 
-Trouble downloading Python or Node.js? [Setup.exe · 46.47 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.5/WBLink-1.6.5-Windows-x64-Setup.exe) bundles both. First-time setup and sign-in still need internet access. [Full guide](GUIDE.en.md) · [Verify downloads](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)
+[Full guide](GUIDE.en.md) · [Verify downloads](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)
 
 ## Feature preview
 
@@ -84,6 +108,13 @@ Other eligible models from your account catalog are available after sign-in. Ext
 - Vision means image input. It does not guarantee image generation or audio and video support. Public summaries and their display depend on the provider and Codex.
 
 </details>
+
+## Roadmap
+
+- [x] Windows tray app, English and Chinese interface, and automatic updates
+- [x] CC Switch aggregation, model catalog sync, and local usage statistics
+- [ ] macOS desktop app (planned, no release date yet)
+- [ ] Verify setup, aggregation and model switching on both platforms
 
 ## Help and feedback
 
