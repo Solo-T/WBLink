@@ -2,6 +2,12 @@
 
 # WBLink 更新日志
 
+## [1.6.8](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8) · CodeBuddy 媒体工具与线路验收
+
+- 支持生图、改图、文生视频和单图生成短视频。每次由 WBLink 弹窗确认，生成可能另行计费。[媒体教程](GUIDE.md#media)
+- 增加媒体请求跨重连、跨模型防重，优化多轮工具调用和图片传输。
+- 18 条推荐加入 Hy4 和 Claude Opus 5.5。两条 Gemini 线路经 CLI 直传音视频未通过，保留手选并标明问题。升级保留已有勾选。
+
 ## [1.6.7](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7) · 线路压测与模型推荐
 
 - 适配 CC Switch 4.0.60 与 Codex 0.179 的工具调用和多轮结果传递。首次辅助安装会校验 4.0.60 官方 MSI，已有安装保持不变。

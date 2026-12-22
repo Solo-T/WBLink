@@ -2,6 +2,12 @@
 
 # WBLink changelog
 
+## [1.6.8](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8) · CodeBuddy media and model checks
+
+- Generate and edit images or make short videos from text or one reference image. Confirm each job in WBLink. Generation may be billed separately. [Media guide](GUIDE.en.md#media)
+- Added duplicate protection for matching media requests across reconnects and model changes. Improved multi-step calls and image handling.
+- Hy4 and Claude Opus 5.5 join the 18 recommendations. Both Gemini routes remain optional after raw audio and video input failed through the CLI. Existing selections stay in place.
+
 ## [1.6.7](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7) · Tested model recommendations
 
 - Updated tool calls and multi-step result handling for CC Switch 4.0.60 and Codex 0.179. First-time setup verifies the official 4.0.60 MSI and leaves existing installs in place.

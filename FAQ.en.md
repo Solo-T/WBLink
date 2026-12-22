@@ -2,13 +2,17 @@
 
 # Troubleshooting WBLink
 
-[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
+[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
 [Installation](#installation) · [Sign-in and aggregation](#sign-in-and-aggregation) · [Requests and updates](#requests-and-updates) · [Disconnect](#disconnect)
 
+## Why can Hy4 generate a video but not read a video file?
+
+CodeBuddy routes generation to a separate tool, which may incur charges even for zero-rate chat. Direct video and audio input require a different interface. Gemini 3.1 Pro and 3.5 Flash failed the raw input checks through this CLI and are excluded from the defaults. This result applies to this connection only. [Media guide](GUIDE.en.md#media)
+
 ## Is there a Mac version?
 
-A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.7 on Windows x64.
+A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.8 on Windows x64.
 
 ## Why are my models different after updating?
 
@@ -22,7 +26,7 @@ Read the first part of the error, then check **Usage → Recent requests**. If a
 
 ## The tray icon is present but the window is missing
 
-Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7). Keep your existing CC Switch configuration.
+Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8). Keep your existing CC Switch configuration.
 
 ## Port in use after End task
 

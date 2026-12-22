@@ -2,13 +2,17 @@
 
 # WBLink 故障排查
 
-[首页](README.md) · [完整教程](GUIDE.md) · [下载安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7) · [反馈问题](https://github.com/Solo-T/WBLink/issues)
+[首页](README.md) · [完整教程](GUIDE.md) · [下载安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8) · [反馈问题](https://github.com/Solo-T/WBLink/issues)
 
 [安装](#卡在安装阶段) · [登录与聚合](#卡在登录或聚合阶段) · [用量与更新](#使用中遇到问题) · [撤销接入](#如何安全撤销接入)
 
+## 为什么 Hy4 能生成视频，却不能直接读视频文件？
+
+生成视频由 CodeBuddy 的独立工具完成，对话零倍率也可能收取生成费用。直接理解原始音视频需要不同的输入接口。Gemini 3.1 Pro 和 3.5 Flash 在当前 CLI 上未通过原始音视频输入测试，已移出默认推荐。这个结果只适用于当前接入方式。[媒体教程](GUIDE.md#media)
+
 ## 有 Mac 版吗？
 
-macOS 版仍在计划中，尚无安装包或发布日期。下列排查步骤适用于 Windows x64 1.6.7。
+macOS 版仍在计划中，尚无安装包或发布日期。下列排查步骤适用于 Windows x64 1.6.8。
 
 ## 升级后为什么还有红字线路被勾选？
 
@@ -22,7 +26,7 @@ Codex 在响应中断后可能自动重试。WBLink 拦截匹配的重发时，�
 
 ## 托盘有图标，面板打不开
 
-单击托盘图标，或双击桌面快捷方式。如果旧版一直处于最小化状态，等任务结束，右键托盘图标选择 **退出 WBLink**，再运行[当前安装器](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7)。保留现有 CC Switch 配置即可。
+单击托盘图标，或双击桌面快捷方式。如果旧版一直处于最小化状态，等任务结束，右键托盘图标选择 **退出 WBLink**，再运行[当前安装器](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8)。保留现有 CC Switch 配置即可。
 
 ## 强退后提示端口已被占用
 
