@@ -2,17 +2,23 @@
 
 # Troubleshooting WBLink
 
-[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
+[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
 [Installation](#installation) · [Sign-in and aggregation](#sign-in-and-aggregation) · [Requests and updates](#requests-and-updates) · [Disconnect](#disconnect)
 
 ## Is there a Mac version?
 
-A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.5 on Windows x64.
+A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.6 on Windows x64.
+
+## Duplicate request blocked
+
+Codex may retry an interrupted response. When WBLink blocks a match, it makes no additional CodeBuddy call for that retry. The original request may already have consumed credits.
+
+Read the first part of the error, then check **Usage → Recent requests**. If a tool was unavailable or its arguments were invalid, check which changes already took effect. Specify the remaining work and available tools before continuing. Avoid repeated submissions. A new turn can incur charges. Check your CodeBuddy bill for final amounts.
 
 ## The tray icon is present but the window is missing
 
-Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5). Keep your existing CC Switch configuration.
+Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6). Keep your existing CC Switch configuration.
 
 ## Port in use after End task
 

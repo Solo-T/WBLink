@@ -2,6 +2,12 @@
 
 # WBLink changelog
 
+## [1.6.6](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6) · Astra tool calls and retry errors
+
+- Improved Astra follow-ups after multiple tool calls. WBLink now shows the model the tool name and arguments for recognized calls in the history, reducing the chance of copying internal wrappers.
+- When WBLink blocks a duplicate retry, it preserves the original failure category, such as an undeclared tool or invalid arguments. Separate tool rounds can still consume credits.
+- On 1.6.5, finish active tasks, then open **Settings → Check now → Download → Restart to update**. Keep your existing CC Switch configuration.
+
 ## [1.6.5](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5) · Restore from the tray
 
 - Fixed a window that could stay minimized after clicking the tray icon or launching the desktop shortcut. Clicking × still hides the window in the tray.

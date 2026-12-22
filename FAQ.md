@@ -2,17 +2,23 @@
 
 # WBLink 故障排查
 
-[首页](README.md) · [完整教程](GUIDE.md) · [下载安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5) · [反馈问题](https://github.com/Solo-T/WBLink/issues)
+[首页](README.md) · [完整教程](GUIDE.md) · [下载安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6) · [反馈问题](https://github.com/Solo-T/WBLink/issues)
 
 [安装](#卡在安装阶段) · [登录与聚合](#卡在登录或聚合阶段) · [用量与更新](#使用中遇到问题) · [撤销接入](#如何安全撤销接入)
 
 ## 有 Mac 版吗？
 
-macOS 版仍在计划中，尚无安装包或发布日期。下列排查步骤适用于 Windows x64 1.6.5。
+macOS 版仍在计划中，尚无安装包或发布日期。下列排查步骤适用于 Windows x64 1.6.6。
+
+## 提示已拦截重复提交
+
+Codex 在响应中断后可能自动重试。WBLink 拦截匹配的重发时，不会为该次重发再调用 CodeBuddy。原请求可能已产生积分消耗。
+
+先看错误提示前半句，再到 **用量 → 最近请求** 检查。若工具未声明或参数有误，先核对项目里已经完成的操作，再明确告诉 Codex 剩余任务和允许使用的工具。不要反复发送同一请求。新一轮可能另计费，最终以 CodeBuddy 账单为准。
 
 ## 托盘有图标，面板打不开
 
-单击托盘图标，或双击桌面快捷方式。如果旧版一直处于最小化状态，等任务结束，右键托盘图标选择 **退出 WBLink**，再运行[当前安装器](https://github.com/Solo-T/WBLink/releases/tag/v1.6.5)。保留现有 CC Switch 配置即可。
+单击托盘图标，或双击桌面快捷方式。如果旧版一直处于最小化状态，等任务结束，右键托盘图标选择 **退出 WBLink**，再运行[当前安装器](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6)。保留现有 CC Switch 配置即可。
 
 ## 强退后提示端口已被占用
 
