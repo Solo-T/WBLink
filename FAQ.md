@@ -2,13 +2,17 @@
 
 # WBLink 故障排查
 
-[首页](README.md) · [完整教程](GUIDE.md) · [下载安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6) · [反馈问题](https://github.com/Solo-T/WBLink/issues)
+[首页](README.md) · [完整教程](GUIDE.md) · [下载安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7) · [反馈问题](https://github.com/Solo-T/WBLink/issues)
 
 [安装](#卡在安装阶段) · [登录与聚合](#卡在登录或聚合阶段) · [用量与更新](#使用中遇到问题) · [撤销接入](#如何安全撤销接入)
 
 ## 有 Mac 版吗？
 
-macOS 版仍在计划中，尚无安装包或发布日期。下列排查步骤适用于 Windows x64 1.6.6。
+macOS 版仍在计划中，尚无安装包或发布日期。下列排查步骤适用于 Windows x64 1.6.7。
+
+## 升级后为什么还有红字线路被勾选？
+
+WBLink 会保留已有选择。要切换到本版推荐，点 **模型 → 恢复默认 → 同步到 CC Switch**，按提示重启 Codex。若账号目录缺少部分模型或不再提供图片能力，可选推荐可能少于 18 条。[查看压测范围](GUIDE.md#route-checks)
 
 ## 提示已拦截重复提交
 
@@ -18,7 +22,7 @@ Codex 在响应中断后可能自动重试。WBLink 拦截匹配的重发时，�
 
 ## 托盘有图标，面板打不开
 
-单击托盘图标，或双击桌面快捷方式。如果旧版一直处于最小化状态，等任务结束，右键托盘图标选择 **退出 WBLink**，再运行[当前安装器](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6)。保留现有 CC Switch 配置即可。
+单击托盘图标，或双击桌面快捷方式。如果旧版一直处于最小化状态，等任务结束，右键托盘图标选择 **退出 WBLink**，再运行[当前安装器](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7)。保留现有 CC Switch 配置即可。
 
 ## 强退后提示端口已被占用
 
@@ -49,7 +53,7 @@ Codex 在响应中断后可能自动重试。WBLink 拦截匹配的重发时，�
 | 现象 | 建议操作 |
 | --- | --- |
 | 在线安装器下载失败 | 检查能否访问 python.org 和 nodejs.org。也可改用同版本的 Setup 安装包，它已包含这两个运行环境。首次准备 CodeBuddy 和其他缺失组件仍需要联网。 |
-| CC Switch 下载失败 | 从 [CC Switch 官方发行页](https://github.com/farion1231/cc-switch/releases/tag/v4.0.59) 下载 `CC-Switch-v4.0.59-Windows.msi`，放入 `%USERPROFILE%\Downloads`，保留原文件名，再回 WBLink 点击安装。程序会校验文件。如果校验失败，请移走该文件并从官方渠道重新下载。 |
+| CC Switch 下载失败 | 从 [CC Switch 官方发行页](https://github.com/farion1231/cc-switch/releases/tag/v4.0.60) 下载 `CC-Switch-v4.0.60-Windows.msi`，放入 `%USERPROFILE%\Downloads`，保留原文件名，再回 WBLink 点击安装。程序会校验文件。如果校验失败，请移走该文件并从官方渠道重新下载。 |
 | CC Switch 缺少 VCRUNTIME140_1.dll | 在 WBLink 首页重新准备 CC Switch。若仍失败，从[微软官网](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)安装或修复 Visual C++ v14 x64 运行库。若安装程序提示重启，请先保存工作。 |
 | 双击后没看到窗口 | 先看任务栏右下角的隐藏图标。若已有 WBLink，请从托盘恢复。更新前先等请求结束，再从设置退出旧版。 |
 

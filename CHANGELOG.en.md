@@ -2,6 +2,12 @@
 
 # WBLink changelog
 
+## [1.6.7](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7) · Tested model recommendations
+
+- Updated tool calls and multi-step result handling for CC Switch 4.0.60 and Codex 0.179. First-time setup verifies the official 4.0.60 MSI and leaves existing installs in place.
+- The **Recommended** badge marks 18 routes that passed a ten-step tool chain, image input, a 96-turn synthetic history and local media tool checks. Red warnings flag known issues. Availability, speed and charges vary by account, network and upstream service.
+- Existing selections are preserved. To use the new set, choose **Models → Reset → Sync to CC Switch**, then restart Codex if prompted. To update WBLink, finish any running tasks and choose **Settings → Check now**.
+
 ## [1.6.6](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6) · Astra tool calls and retry errors
 
 - Improved Astra follow-ups after multiple tool calls. WBLink now shows the model the tool name and arguments for recognized calls in the history, reducing the chance of copying internal wrappers.

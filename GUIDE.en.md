@@ -2,9 +2,9 @@
 
 # Connect CodeBuddy to Codex on Windows
 
-**Platforms** · Windows x64 1.6.6 available · [macOS planned](#macos)
+**Platforms** · Windows x64 1.6.7 available · [macOS planned](#macos)
 
-**Before you start** · On Windows x64, sign in to Codex and check that your existing models appear. You need permission to use CodeBuddy Code CLI. Keep your CC Switch configuration if you have one. This guide uses CC Switch 4.0.59.
+**Before you start** · On Windows x64, sign in to Codex and check that your existing models appear. You need permission to use CodeBuddy Code CLI. Keep your CC Switch configuration if you have one. This guide uses CC Switch 4.0.60.
 
 [Installation](#first-run) · [Usage](#everyday-use) · [Security and privacy](#security-and-privacy) · [Disconnect](FAQ.en.md#disconnect)
 
@@ -12,18 +12,18 @@
 
 | File | When to use it |
 | --- | --- |
-| **[Online.exe · 0.83 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.6/WBLink-1.6.6-Windows-x64-Online.exe)** | Recommended. Downloads Python and Node.js from their official sites during setup. |
-| [Setup.exe · 46.47 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.6/WBLink-1.6.6-Windows-x64-Setup.exe) | Includes both runtimes. First-time CodeBuddy setup, missing dependencies and sign-in still require internet access. |
+| **[Online.exe · 0.84 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.7/WBLink-1.6.7-Windows-x64-Online.exe)** | Recommended. Downloads Python and Node.js from their official sites during setup. |
+| [Setup.exe · 46.48 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.7/WBLink-1.6.7-Windows-x64-Setup.exe) | Includes both runtimes. First-time CodeBuddy setup, missing dependencies and sign-in still require internet access. |
 
 Both packages provide the same features. GitHub’s **Source code** archives contain only public documentation and images.
 
 <details>
 <summary>Verify your download before running it</summary>
 
-The EXEs are not Windows code-signed. Download from this repository’s [release page](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6). Run this command in your downloads folder and compare the result with the matching entry in [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.6/SHA256SUMS.txt). Do not run files with mismatched hashes.
+The EXEs are not Windows code-signed. Download from this repository’s [release page](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7). Run this command in your downloads folder and compare the result with the matching entry in [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.7/SHA256SUMS.txt). Do not run files with mismatched hashes.
 
 ```powershell
-Get-FileHash .\WBLink-1.6.6-Windows-x64-*.exe -Algorithm SHA256
+Get-FileHash .\WBLink-1.6.7-Windows-x64-*.exe -Algorithm SHA256
 ```
 
 The app uses the signed `WBLink-Windows-x64.json` update manifest automatically.
@@ -48,7 +48,7 @@ WBLink registers its provider and selected models. If Home already shows the syn
 | **Switch to aggregation mode** | If Codex is still in direct mode, click this button and confirm your original default provider. Keep **OpenAI Official** if you previously used the official account. |
 | **WBLink → Home** | Wait for CC Switch to generate the catalog. Confirm the synced model count. |
 
-Keep WBLink as a member, not the default provider. If the model list is unavailable, check your Codex sign-in and default provider. [Troubleshooting](FAQ.en.md) · [CC Switch aggregation guide](https://github.com/farion1231/cc-switch/blob/v4.0.59/docs/guides/aggregation-mode-guide-zh.md)
+Keep WBLink as a member, not the default provider. If the model list is unavailable, check your Codex sign-in and default provider. [Troubleshooting](FAQ.en.md) · [CC Switch aggregation guide](https://github.com/farion1231/cc-switch/blob/v4.0.60/docs/guides/aggregation-mode-guide-zh.md)
 
 ![Home steps and selectable models with sample data](assets/overview.en.png)
 
@@ -83,13 +83,26 @@ Point the new chat to the relevant files, changes or acceptance criteria. Don’
 
 **Model changes.** **Models → Reload** reads the last complete local catalog. If a selected route disappears, review your selection and sync again. A refresh does not make a paid request. Image input depends on the model.
 
-**Tray and updates.** Keep WBLink and CC Switch running. Minimize or click × to hide WBLink. Click its tray icon to restore it. To update now, choose **Settings → Check now → Download → Restart to update** after tasks finish. If the window will not reopen, right-click the tray icon, choose **Quit WBLink** and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6).
+**Tray and updates.** Keep WBLink and CC Switch running. Minimize or click × to hide WBLink. Click its tray icon to restore it. To update now, choose **Settings → Check now → Download → Restart to update** after tasks finish. If the window will not reopen, right-click the tray icon, choose **Quit WBLink** and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7).
 
 **Preferences.** Choose **Settings → Appearance** for light (default) or dark. **Settings → Language** offers System default, Simplified Chinese and English. Both choices persist.
 
 ![Usage and Settings showing sample values](assets/usage.en.png)
 
 **Reading the numbers.** Success rate excludes cancellations. Median time to first token uses successful requests with timing data. A missing credit value means **Not reported**, not zero. The screenshots use sample data from the 1.6.3 interface.
+
+<a id="route-checks"></a>
+
+## How to read model badges
+
+**Recommended** means the route passed this release’s checks. Updates keep your choices. Click **Reset** in Models, review the changes, then sync to CC Switch to adopt the new list. Save your work before restarting Codex. With CC Switch 4.0.60, WBLink can open CC Switch so you can confirm the restart there. If no prompt appears, quit and reopen Codex manually.
+
+- The Windows checks used a real Codex app-server and isolated profiles. Each recommended model completed ten sequential read-only tool calls and returned the correct first and last values. We checked the installed CC Switch proxy separately for background sample blocking.
+- Each route read a random image, retrieved three values from a synthetic 96-turn history with an image, and used a local test tool to inspect two video frames and an audio measurement. This does not test speech recognition or paid media generation.
+- The median time for the ten tool steps had to be at most 8 seconds per step. The long-context image response had to start within 30 seconds. These are test thresholds on one machine. They do not predict your network speed.
+- We compared request counts and token totals with provider usage and checked that replayed receipts did not increase local credit totals. The provider controls final charges. A failed reply can still consume credits.
+
+**Red warnings** describe known issues. A model without a badge may still be selectable. New catalog entries require verification before they can be recommended.
 
 ## Security and privacy
 
@@ -98,9 +111,9 @@ Point the new chat to the relevant files, changes or acceptance criteria. Don’
 | Model requests | Codex → CC Switch → local WBLink → local CodeBuddy CLI → CodeBuddy service. The WBLink project runs no relay server. Prompts, chat context, attachments and tool results may be sent to CodeBuddy. |
 | Sign-in and configuration | Sign in through CodeBuddy. WBLink reads its local model catalog and manages its provider and aggregation entries in CC Switch and the Codex catalog. Keep your account folder private. |
 | Installation and updates | The online installer downloads runtimes from python.org and nodejs.org. Setup may also contact npm, Microsoft and GitHub. Updates come from GitHub Releases. |
-| Verification | The app is closed source. The update manifest is signed, while the EXEs have no Windows Authenticode signature. Compare SHA-256 with the [release file list](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6). A matching hash verifies the file against the published copy, not its safety. |
+| Verification | The app is closed source. The update manifest is signed, while the EXEs have no Windows Authenticode signature. Compare SHA-256 with the [release file list](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7). A matching hash verifies the file against the published copy, not its safety. |
 
-WBLink records usage metadata such as timestamps, request IDs, models, reported credits and latency in `%LOCALAPPDATA%\WBLink\usage.jsonl`. The [CLI](https://www.codebuddy.cn/docs/cli/overview) and [CC Switch](https://github.com/farion1231/cc-switch/blob/v4.0.59/LICENSE) are installed separately and retain their own terms. The installed app includes third-party notices in `Licenses` and `python/LICENSE.txt` for Node.js, npm, WebView2 SDK and Python.
+WBLink records usage metadata such as timestamps, request IDs, models, reported credits and latency in `%LOCALAPPDATA%\WBLink\usage.jsonl`. The [CLI](https://www.codebuddy.cn/docs/cli/overview) and [CC Switch](https://github.com/farion1231/cc-switch/blob/v4.0.60/LICENSE) are installed separately and retain their own terms. The installed app includes third-party notices in `Licenses` and `python/LICENSE.txt` for Node.js, npm, WebView2 SDK and Python.
 
 Usage is based on local receipts. Blocking duplicate submissions and background samples cannot guarantee a single charge per task. Tool rounds and resubmissions may incur additional charges. Check your CodeBuddy bill for final amounts.
 

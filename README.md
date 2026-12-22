@@ -10,11 +10,11 @@
 
 在同一个 Codex 项目中，按任务切换官方模型与 CodeBuddy 模型。保留默认线路，无需填写 API Key。
 
-[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6)
-[![正式版 1.6.6](https://img.shields.io/badge/v1.6.6-%E6%AD%A3%E5%BC%8F-087769?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6)
-[![下载 Online.exe](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Online.exe%20%C2%B7%200.83%20MiB-006b55?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.6/WBLink-1.6.6-Windows-x64-Online.exe)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7)
+[![正式版 1.6.7](https://img.shields.io/badge/v1.6.7-%E6%AD%A3%E5%BC%8F-087769?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7)
+[![下载 Online.exe](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-Online.exe%20%C2%B7%200.84%20MiB-006b55?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.7/WBLink-1.6.7-Windows-x64-Online.exe)
 
-[**下载 Windows 版**](https://github.com/Solo-T/WBLink/releases/download/v1.6.6/WBLink-1.6.6-Windows-x64-Online.exe) · [三步上手](#安装教程) · [完整教程](GUIDE.md) · [常见问题](FAQ.md) · [更新日志](CHANGELOG.md)
+[**下载 Windows 版**](https://github.com/Solo-T/WBLink/releases/download/v1.6.7/WBLink-1.6.7-Windows-x64-Online.exe) · [三步上手](#安装教程) · [完整教程](GUIDE.md) · [常见问题](FAQ.md) · [更新日志](CHANGELOG.md)
 
 Windows x64 已发布 · macOS 计划中
 
@@ -58,7 +58,7 @@ Windows x64 已发布 · macOS 计划中
 
 | 平台 | 状态 | 安装包 |
 | --- | --- | --- |
-| Windows x64 | 1.6.6 正式版 | [Online.exe · 0.83 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.6/WBLink-1.6.6-Windows-x64-Online.exe)（推荐）或 [Setup.exe · 46.47 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.6/WBLink-1.6.6-Windows-x64-Setup.exe) |
+| Windows x64 | 1.6.7 正式版 | [Online.exe · 0.84 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.7/WBLink-1.6.7-Windows-x64-Online.exe)（推荐）或 [Setup.exe · 46.48 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.7/WBLink-1.6.7-Windows-x64-Setup.exe) |
 | macOS | **计划中** | 暂无安装包 |
 
 在线安装器会下载 Python 和 Node.js。若下载不顺利，可选已包含这两个运行环境的 Setup.exe。首次配置和登录仍需联网。
@@ -66,10 +66,10 @@ Windows x64 已发布 · macOS 计划中
 ## 安装教程
 
 1. **先登录 Codex。** 在 Windows x64 上确认原模型可用，准备好有 CodeBuddy CLI 使用权限的账号。
-2. **运行[在线安装器](https://github.com/Solo-T/WBLink/releases/download/v1.6.6/WBLink-1.6.6-Windows-x64-Online.exe)。** 按首页提示准备好 CC Switch，登录 CodeBuddy。若提示首次确认，在 CC Switch 的 **Codex → 聚合** 添加 WBLink，保留原默认供应商。
+2. **运行[在线安装器](https://github.com/Solo-T/WBLink/releases/download/v1.6.7/WBLink-1.6.7-Windows-x64-Online.exe)。** 按首页提示准备好 CC Switch，登录 CodeBuddy。若提示首次确认，在 CC Switch 的 **Codex → 聚合** 添加 WBLink，保留原默认供应商。
 3. **重开 Codex。** WBLink 首页显示同步数量后，新建对话，选择带 `（WBLink）` 后缀的模型。保持 WBLink 与 CC Switch 在后台运行。
 
-[完整图文教程](GUIDE.md) · [校验安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6)
+[完整图文教程](GUIDE.md) · [校验安装包](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7)
 
 ## 功能预览
 
@@ -88,22 +88,22 @@ Windows x64 已发布 · macOS 计划中
 
 | 系列 | 模型 |
 | --- | --- |
-| GPT | GPT-6.2 Sol、GPT-6.2 Astra、GPT-6.1 Sol |
-| Claude | Opus 5.5、Sonnet 5.5、Haiku 5.5、Sonnet 4.6 |
+| GPT | GPT-6.2 Sol、GPT-6.2 Astra、GPT-6.1 Sol、GPT-6 Astra、GPT-6 Sol |
+| Claude | Sonnet 5.5、Haiku 5.5、Sonnet 5、Opus 5、Sonnet 4.6 |
 | Gemini | 3.1 Pro、3.5 Flash |
-| Kimi | K3.1 Pro、K3.1 Pro 高速版 |
-| MiniMax | M4、M4 高速版 |
-| Hy4 | Hy4、Hy4 Flash |
-| 其他 | GLM 5.4、DeepSeek V4.1 Flash、Xiaomi MiMo V2.6 Pro |
+| Kimi | K3.1 Pro 高速版、K2.8 Preview |
+| MiniMax | M4 |
+| Hy4 | Hy4 Flash |
+| 其他 | GLM 5.4、DeepSeek V4.1 Flash |
 
-登录后可继续勾选账号目录中的其他可用模型。扩展模型没有逐条完成验收。名称中的「WBLink」是区分线路的标识。
+升级保留原有勾选。要应用这组推荐，请在 **模型 → 恢复默认 → 同步到 CC Switch** 后按提示重启 Codex。红字标明已知问题。[压测范围](GUIDE.md#route-checks)
 
 </details>
 
 <details>
 <summary><strong>已知限制与测试范围</strong></summary>
 
-- 1.6.0 的 Windows 测试中，18 条线路均可见，16 条通过严格识图检查。**Claude Sonnet 5.5** 的回复被协议层拒绝，**Hy4** 的结果未通过五色顺序匹配。已调整图文指令，1.6.6 实测了 Astra 工具调用，未重跑付费识图。
+- 1.6.7 用合成数据、真实模型请求和隔离的 Codex 执行器验收。音视频测试通过本地工具回传视频帧与音轨测量值。不能据此推断模型原生支持音视频输入或保证持续可用。
 - 全新环境已验证安装、登录、自动登记和手动确认聚合。测试环境缺少已登录的 Codex，尚未在同一全新环境验证到最终目录生成。已有 Codex 的主机重启后能列出 18 条线路。
 - 图片输入取决于模型支持。请勿把图文标记理解为支持生成图片、音频或视频。公开摘要和展开方式取决于上游输出与 Codex 客户端。
 

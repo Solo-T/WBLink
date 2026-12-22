@@ -2,13 +2,17 @@
 
 # Troubleshooting WBLink
 
-[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
+[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
 [Installation](#installation) · [Sign-in and aggregation](#sign-in-and-aggregation) · [Requests and updates](#requests-and-updates) · [Disconnect](#disconnect)
 
 ## Is there a Mac version?
 
-A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.6 on Windows x64.
+A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.7 on Windows x64.
+
+## Why are my models different after updating?
+
+WBLink keeps your existing selections, including routes that now have warnings. To switch to the tested set, select **Models → Reset → Sync to CC Switch** and restart Codex if prompted. Models missing from your account or missing image support may reduce the count below 18. [Test scope](GUIDE.en.md#route-checks)
 
 ## Duplicate request blocked
 
@@ -18,7 +22,7 @@ Read the first part of the error, then check **Usage → Recent requests**. If a
 
 ## The tray icon is present but the window is missing
 
-Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.6). Keep your existing CC Switch configuration.
+Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.7). Keep your existing CC Switch configuration.
 
 ## Port in use after End task
 
@@ -49,7 +53,7 @@ Open **Settings → Language** (设置 → 语言). Choose **English**, **简体
 | Problem | What to try |
 | --- | --- |
 | The online installer cannot download a runtime | Check access to python.org and nodejs.org. Alternatively use the Setup package, which includes both runtimes. CodeBuddy setup and sign-in still require a connection. |
-| CC Switch will not download | Get `CC-Switch-v4.0.59-Windows.msi` from the [official release](https://github.com/farion1231/cc-switch/releases/tag/v4.0.59). Keep its exact name and place it in `%USERPROFILE%\Downloads`. Click Install CC Switch again. WBLink verifies the checksum. If verification fails, move the file aside and download it again from the official release. |
+| CC Switch will not download | Get `CC-Switch-v4.0.60-Windows.msi` from the [official release](https://github.com/farion1231/cc-switch/releases/tag/v4.0.60). Keep its exact name and place it in `%USERPROFILE%\Downloads`. Click Install CC Switch again. WBLink verifies the checksum. If verification fails, move the file aside and download it again from the official release. |
 | VCRUNTIME140_1.dll is missing | Retry CC Switch setup from Home. If necessary, repair or install [Microsoft Visual C++ v14 x64](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist). Save your work before restarting Windows if prompted. |
 | The window is missing | Check the hidden system tray icons. Before upgrading, wait for tasks to finish, then quit the previous version from Settings. |
 
