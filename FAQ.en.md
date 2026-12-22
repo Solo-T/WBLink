@@ -2,9 +2,17 @@
 
 # Troubleshooting WBLink
 
-[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
+[Home](README.en.md) · [Full guide](GUIDE.en.md) · [Download](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9) · [Report an issue](https://github.com/Solo-T/WBLink/issues)
 
 [Installation](#installation) · [Sign-in and aggregation](#sign-in-and-aggregation) · [Requests and updates](#requests-and-updates) · [Disconnect](#disconnect)
+
+## Why did my subagent receive no task text?
+
+After upgrading, sync your models to CC Switch and fully restart Codex. Start a new conversation with a WBLink model and delegate a self-contained task. Some parents provide only a protected payload. WBLink stops before inference if the text is unavailable. You can send the task directly in a regular chat.
+
+## Why do I see multiple usage entries for one message?
+
+A model may request a tool and then read the result in a second inference. Switching models may also compact the conversation using the previous model. Compare the timestamps and models in Usage before resubmitting. The provider determines the final charge.
 
 ## Why can Hy4 generate a video but not read a video file?
 
@@ -12,11 +20,11 @@ CodeBuddy routes generation to a separate tool, which may incur charges even for
 
 ## Is there a Mac version?
 
-A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.8 on Windows x64.
+A macOS version is planned. There is no download or release date yet. These troubleshooting steps apply to WBLink 1.6.9 on Windows x64.
 
 ## Why are my models different after updating?
 
-WBLink keeps your existing selections, including routes that now have warnings. To switch to the tested set, select **Models → Reset → Sync to CC Switch** and restart Codex if prompted. Models missing from your account or missing image support may reduce the count below 18. [Test scope](GUIDE.en.md#route-checks)
+WBLink keeps your existing selections, including routes that now have warnings. To switch to the tested set, select **Models → Reset → Sync to CC Switch** and restart Codex if prompted. Models missing from your account or missing image support may reduce the count below 8. [Test scope](GUIDE.en.md#route-checks)
 
 ## Duplicate request blocked
 
@@ -26,7 +34,7 @@ Read the first part of the error, then check **Usage → Recent requests**. If a
 
 ## The tray icon is present but the window is missing
 
-Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8). Keep your existing CC Switch configuration.
+Click the tray icon once or double-click the desktop shortcut. If an older version stays minimized, wait for tasks to finish, right-click its tray icon, choose **Quit WBLink**, and run the [current installer](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9). Keep your existing CC Switch configuration.
 
 ## Port in use after End task
 

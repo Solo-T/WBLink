@@ -2,6 +2,14 @@
 
 # WBLink changelog
 
+## [1.6.9](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9) · Subagents and tool calls
+
+- Improves initial assignments, follow-ups and replies for Codex v2 subagents. Start from a WBLink model. If the parent provides no readable task text, WBLink stops before contacting CodeBuddy.
+- Fixes repeated lookups during a single read-only directory check. Improves multi-turn tool calls, image handling and cache usage reporting. Switching models may trigger a separate context compaction request. Failed requests can incur charges.
+- Eight routes are recommended by default. Upgrading keeps your selection. See Models for individual checks and known issues. Raw audio and video input remain unavailable. Media generation tools may cost extra.
+
+**Upgrade**　Once tasks finish, use **Settings → Check now**, download the update and restart WBLink. Review the selected models, sync to CC Switch, save your work and fully restart Codex.
+
 ## [1.6.8](https://github.com/Solo-T/WBLink/releases/tag/v1.6.8) · CodeBuddy media and model checks
 
 - Generate and edit images or make short videos from text or one reference image. Confirm each job in WBLink. Generation may be billed separately. [Media guide](GUIDE.en.md#media)
