@@ -1,123 +1,56 @@
-<div align="center">
+[简体中文](README.md) · **English**　|　[Guide](GUIDE.en.md) · [FAQ](FAQ.en.md) · [Changelog](CHANGELOG.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases)
 
 <img src="assets/WBLink.png" width="64" alt="">
 
 # WBLink
 
-[简体中文](README.md) · **English**
+**Save your Codex quota for work that needs a second look.** Review an architecture change with your usual model. In the same project, switch to CodeBuddy to add tests or inspect logs. Switch back for review. You choose when to switch and can keep your default provider.
 
-**Save your Codex quota for the tasks that matter most.**
+**[Pre-release · v1.7.0-preview](https://github.com/Solo-T/WBLink/releases/tag/v1.7.0-preview)** · Windows x64 · [Stable 1.6.9](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9)
 
-Switch between your usual Codex models and CodeBuddy models in the same project. Keep your default provider. No API key to enter.
-
-[![Windows x64](https://img.shields.io/badge/Windows-x64-1769aa?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9)
-[![Stable 1.6.9](https://img.shields.io/badge/v1.6.9-stable-087769?style=flat-square)](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9)
-[![Download Online.exe](https://img.shields.io/badge/Download-Online.exe%20%C2%B7%200.85%20MiB-006b55?style=flat-square)](https://github.com/Solo-T/WBLink/releases/download/v1.6.9/WBLink-1.6.9-Windows-x64-Online.exe)
-
-[**Download for Windows**](https://github.com/Solo-T/WBLink/releases/download/v1.6.9/WBLink-1.6.9-Windows-x64-Online.exe) · [Setup](#setup) · [Full guide](GUIDE.en.md) · [FAQ](FAQ.en.md) · [Changelog](CHANGELOG.en.md)
-
-Windows x64 available · macOS planned
-
-</div>
-
-![In one Codex project, choose GPT-6.3 through OpenAI to trace a bug and a CodeBuddy model to write tests](assets/workflow.en.png)
-
-## Why I built WBLink
-
-I kept running low on Codex quota. I wanted to save GPT-6.3 for tricky bugs and critical code reviews. At the time, I couldn’t use GPT-6.3 in WorkBuddy, and I didn’t want to juggle two apps for one project.
-
-I built WBLink to bring the models available through CodeBuddy Code CLI into the Codex model picker using CC Switch aggregation. I can keep the project open and choose a model for each task.
-
-| Fixing one bug in the same project | My choice |
-| --- | --- |
-| Trace the cause in the logs and review the fix | GPT-6.3 through my existing OpenAI provider |
-| Write a regression test from the diff and draft release notes | A CodeBuddy model marked `（WBLink）` |
-
-This is just one way to split the work. **You choose the model manually. Each service tracks usage separately.** You need existing access to GPT-6.3 through OpenAI. Available models depend on your accounts.
-
-## Using WBLink
-
-- **Install one tray app.** No database or Python environment to set up manually. WBLink prepares the [CodeBuddy Code CLI](https://www.codebuddy.cn/docs/cli/overview) and helps install [CC Switch](https://github.com/farion1231/cc-switch). No server URL to enter or WorkBuddy desktop app to install.
-- **Keep your current setup.** Choose a model marked `（WBLink）` when you want CodeBuddy. Select your usual model to switch back. **Settings → Disconnect** removes the WBLink integration.
-- **Choose models and see usage.** Start with up to 8 recommended routes, then select others from your account catalog. Check image input support, reported credits, success rate, median time to first token and recent requests by model.
-- **Route requests locally.** WBLink runs on your PC. The project operates no relay server. Codex still manages project edits and commands. WBLink requests separate approval for media jobs.
-
-> [!IMPORTANT]
-> **Where your data goes when you select a WBLink model**  
-> Codex → CC Switch → WBLink → CodeBuddy Code CLI on your PC → CodeBuddy online service.  
-> Prompts, context, attachments and tool results may leave your PC. Share only authorized content. Calls may cost credits.
+Install this preview manually. It displays 1.7.0 in the app. If a later stable build also displays 1.7.0, install that build manually. The stable updater only offers higher versions.
 
 <details>
-<summary><strong>Security and privacy · Closed source · Unsigned Windows installers</strong></summary>
+<summary>Downloads, SmartScreen and file verification</summary>
 
-CodeBuddy handles sign-in. WBLink reads the CLI model catalog and writes local usage records. Installing dependencies and checking for updates also require network access. The update manifest is signed separately. [Check the download and review data handling](GUIDE.en.md#security-and-privacy).
+The EXEs are unsigned (no Authenticode). Windows SmartScreen may show a warning. Verify the source and compare the full SHA-256 against [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.7.0-preview/SHA256SUMS.txt) before running. Stop if they differ. VirusTotal links look up the file hash. No scan result is claimed.
+
+| Installer | SHA-256 | VirusTotal |
+|---|---|---|
+| [Online.exe](https://github.com/Solo-T/WBLink/releases/download/v1.7.0-preview/WBLink-1.7.0-Windows-x64-Online.exe) · 0.92 MiB | `a1c4383354c0376f4aeca225ca7d3cf3116e276fa9fb7886fc64ef64e23c5ff6` | [Look up hash](https://www.virustotal.com/gui/file/a1c4383354c0376f4aeca225ca7d3cf3116e276fa9fb7886fc64ef64e23c5ff6/detection) |
+| [Setup.exe](https://github.com/Solo-T/WBLink/releases/download/v1.7.0-preview/WBLink-1.7.0-Windows-x64-Setup.exe) · 46.56 MiB | `4574ece648d6636bc1968e95df1777f66892b350a48e89e6bda5b64f916078d2` | [Look up hash](https://www.virustotal.com/gui/file/4574ece648d6636bc1968e95df1777f66892b350a48e89e6bda5b64f916078d2/detection) |
 
 </details>
 
-## Downloads
+macOS is planned. No manual API key or database setup.
 
-| Platform | Status | Installer |
-| --- | --- | --- |
-| Windows x64 | 1.6.9 stable | [Online.exe · 0.87 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.9/WBLink-1.6.9-Windows-x64-Online.exe) (recommended) or [Setup.exe · 46.51 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.9/WBLink-1.6.9-Windows-x64-Setup.exe) |
-| macOS | **Planned** | No download available |
+![Example of switching models within a project](assets/workflow.en.png)
 
-Online.exe downloads Python and Node.js. If those downloads fail, use Setup.exe, which includes both runtimes. First-time setup and sign-in still require internet access.
+## Get started
 
-## Setup
+1. Sign in to Codex. Choose one installer. Online downloads runtimes and Setup includes them.
+2. Follow the WBLink home screen to set up CC Switch and sign in to CodeBuddy. Keep your default provider if asked to confirm aggregation.
+3. Restart Codex. Select a model marked **(WBLink)** and try a small task without project data.
 
-1. **Sign in to Codex** on Windows x64. Check that your usual models are available and that your account has CodeBuddy CLI access.
-2. **Run the [online installer](https://github.com/Solo-T/WBLink/releases/download/v1.6.9/WBLink-1.6.9-Windows-x64-Online.exe)**. Follow **Home** to prepare CC Switch and sign in to CodeBuddy. If asked, add WBLink under **Codex → Aggregation** in CC Switch and keep your original default provider.
-3. **Reopen Codex** after WBLink shows the synced count. In a new chat, choose a model marked `（WBLink）`. Keep both tray apps running.
+## Choose a route
 
-[Full guide](GUIDE.en.md) · [Verify downloads](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9)
+| Choice | Routes | 1.7.0 observations |
+|---|---|---|
+| Recommended defaults | GPT-6.2 Sol, Claude Sonnet 5.5 | 15 submissions each. Passed ten tool actions, nonzero exit detection, three image rounds, cancellation, worker restart and manual compaction |
+| Higher cost | GPT-6.3 Astra | Passed the same checks at 4.34× on the test account. Extended sessions need a separate test |
+| Limited coverage | MiniMax M3.1 Flash | Passed file work, single-image input and compaction. No multi-image test |
+| Allow extra time | Claude Haiku 5.5, GLM-5.4 | Haiku passed image ordering. Five responses on turn three took about 118 s combined. GLM had single-image coverage and took about 60 s to compact |
+| Not recommended | Claude Opus 5.5 | An extra command after ten actions was denied. Final response incomplete, compaction untested. Slowest request around 94 s |
+| Not recommended | GPT-6 Luna, GLM-5.3 Flash IOA, DeepSeek V4.1 Flash | Luna missed a reread and a single image. GLM failed the second round reversal. DeepSeek missed the reread and repeated-image order on turn three across sessions |
 
-## Create images and short videos
+**Other routes**　Echo auto-selects models and has been removed. Kimi K2.8 Preview is not recommended and remains opt-in with a red warning about unreliable ID recall across turns. Nonzero exit handling has not been retested live on Kimi. GLM-5.3-IOA stopped on `invalid_args` before the validation update and has not been retested since. Other older routes, including GPT-6.2 Astra, have not been revalidated for 1.7.0. Start with the recommended defaults.
 
-Select a WBLink model in Codex and ask it to “Generate an image of a green paper plane.” Confirm the request in WBLink. CodeBuddy’s separate media tools can also edit an attached image or turn it into a short video. They may cost extra, even with a free chat model. [Examples and limits](GUIDE.en.md#media)
+### Data and billing
 
-## Feature preview
+`Codex → CC Switch → local WBLink → CodeBuddy Code CLI (ACP) → official service`
 
-**Home and Models** · Check setup progress and sync only the models you want.
+WBLink runs up to two concurrent ACP workers. The project operates no relay. Selected context, tool outputs and images go to the official service. Send only material you have permission to share. The official CLI handles sign-in and may cache images locally. WBLink records usage in a local `usage.jsonl`. Charges for cancelled requests may be unknown. Check your provider statement for final billing.
 
-![WBLink Home and Models](assets/overview.en.png)
+This independent, closed-source tool has no official affiliation. See `Licenses` and the runtime notices for third-party terms.
 
-**Usage and Settings** · Compare request outcomes, switch themes and manage updates.
-
-![WBLink Usage and Settings](assets/usage.en.png)
-
-*WBLink 1.6.3 screens with sample data. Your catalog and costs will vary.*
-
-<details>
-<summary><strong>8 recommended defaults, subject to account availability</strong></summary>
-
-| Family | Models |
-| --- | --- |
-| GPT | GPT-6.2 Sol, GPT-6.2 Astra, GPT-6.1 Sol |
-| Claude | Opus 5.5, Sonnet 5.5, Haiku 5.5, Sonnet 4.6 |
-| DeepSeek | V4.1 Flash |
-
-Upgrading keeps your selections. Choose **Models → Reset → Sync to CC Switch** for the current recommendations. Red warnings describe known issues. [What was tested](GUIDE.en.md#route-checks)
-
-</details>
-
-<details>
-<summary><strong>Known limitations and test coverage</strong></summary>
-
-- Media generation uses separate tools and may cost extra. WBLink 1.6.9 does not pass raw audio or video to chat models. Availability depends on the account and upstream service.
-- A clean Windows profile passed installation, sign-in, automatic provider registration and manual aggregation confirmation. Final catalog generation still needs to be tested in a fresh environment with Codex signed in.
-- Vision means image input. It does not guarantee image generation or audio and video support. Public summaries and their display depend on the provider and Codex.
-
-</details>
-
-## Roadmap
-
-- [x] Windows tray app, English and Chinese interface, and automatic updates
-- [x] CC Switch aggregation, model catalog sync, and local usage statistics
-- [ ] macOS desktop app (planned, no release date yet)
-- [ ] Verify setup, aggregation and model switching on both platforms
-
-## Help and feedback
-
-[Installation and usage](GUIDE.en.md) · [Troubleshooting](FAQ.en.md) · [Release history](CHANGELOG.en.md) · [Report a problem](https://github.com/Solo-T/WBLink/issues)
-
-Issues are public. Remove credentials, account details and project content before posting. WBLink is an independent third-party tool with no affiliation to OpenAI, Tencent or the CC Switch team.
+Use Settings to disconnect. See the [guide](GUIDE.en.md) for verification and rollback.

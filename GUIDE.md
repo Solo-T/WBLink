@@ -1,143 +1,59 @@
-**简体中文** · [English](GUIDE.en.md)　|　[首页](README.md) · [常见问题](FAQ.md) · [更新日志](CHANGELOG.md)
+**简体中文** · [English](GUIDE.en.md)　|　[首页](README.md) · [常见问题](FAQ.md) · [更新日志](CHANGELOG.md) · [Releases](https://github.com/Solo-T/WBLink/releases)
 
-# 在 Windows 上把 CodeBuddy 接入 Codex
+# WBLink 1.7.0 · Windows 使用教程
 
-**平台** · Windows x64 1.6.9 已发布 · [macOS 计划中](#macos)
+**[正式预览版 · v1.7.0-preview](https://github.com/Solo-T/WBLink/releases/tag/v1.7.0-preview)** · Windows x64 · [稳定版 1.6.9](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9)
 
-**开始前** · 在 Windows x64 上登录 Codex，确认能看到原来的模型。准备一个有权使用 CodeBuddy Code CLI 的账号。已安装 CC Switch 的用户可以保留原配置。本教程按 CC Switch 4.0.60 编写。
+本预览版需手动安装，应用内显示 1.7.0。更新器只提示更高版本，若后续正式版同为 1.7.0，请手动安装正式包。
 
-[首次接入](#首次接入) · [日常使用](#日常使用) · [安全与隐私](#安全与隐私) · [撤销接入](FAQ.md#如何安全撤销接入)
+两个 EXE 均未做 Authenticode 签名，Windows SmartScreen 可能提示风险。运行前请核实来源，逐字比对 [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.7.0-preview/SHA256SUMS.txt) 中的完整 SHA-256。若不一致，请勿运行。VirusTotal 链接仅按哈希查询，尚未核实扫描结果。
 
-## 选择安装包
+| 安装包 | SHA-256 | VirusTotal |
+|---|---|---|
+| [Online.exe](https://github.com/Solo-T/WBLink/releases/download/v1.7.0-preview/WBLink-1.7.0-Windows-x64-Online.exe) · 0.92 MiB | `a1c4383354c0376f4aeca225ca7d3cf3116e276fa9fb7886fc64ef64e23c5ff6` | [按哈希查询](https://www.virustotal.com/gui/file/a1c4383354c0376f4aeca225ca7d3cf3116e276fa9fb7886fc64ef64e23c5ff6/detection) |
+| [Setup.exe](https://github.com/Solo-T/WBLink/releases/download/v1.7.0-preview/WBLink-1.7.0-Windows-x64-Setup.exe) · 46.56 MiB | `4574ece648d6636bc1968e95df1777f66892b350a48e89e6bda5b64f916078d2` | [按哈希查询](https://www.virustotal.com/gui/file/4574ece648d6636bc1968e95df1777f66892b350a48e89e6bda5b64f916078d2/detection) |
 
-| 文件 | 适合谁 |
-| --- | --- |
-| **[Online.exe · 0.87 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.9/WBLink-1.6.9-Windows-x64-Online.exe)** | 推荐。双击一个文件，安装时从官网下载 Python 和 Node.js 运行环境。 |
-| [Setup.exe · 46.51 MiB](https://github.com/Solo-T/WBLink/releases/download/v1.6.9/WBLink-1.6.9-Windows-x64-Setup.exe) | 下载运行环境不顺利时使用。已包含 Python 和 Node.js，首次安装 CodeBuddy、补齐其他依赖和登录仍需联网。 |
+## 安装前
 
-两种安装包功能相同，任选一个即可。GitHub 自动生成的 **Source code** 压缩包只有本仓库的文档和图片，无法启动 WBLink。
+请先在 Windows x64 上登录 Codex，确认能看到原来的模型，并准备有 CodeBuddy Code CLI 权限的账号。已有 CC Switch 的用户可以保留配置。本次验收使用 CC Switch 4.0.60 和 CodeBuddy Code CLI 2.191.3。
 
-<details>
-<summary>如何校验安装包？</summary>
-
-本版 EXE 尚未进行 Windows 代码签名。请从本仓库的 [Releases](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9) 下载。在下载目录打开 PowerShell，运行以下命令，将结果与 [SHA256SUMS.txt](https://github.com/Solo-T/WBLink/releases/download/v1.6.9/SHA256SUMS.txt) 中对应文件的摘要逐字比对。不一致时请勿运行。
+从上表下载一个安装包和同版 `SHA256SUMS.txt`。网络稳定选 **Online**（约 0.92 MiB），下载运行环境困难选 **Setup**（约 46.56 MiB，内含 Python 与 Node.js）。两者首次登录和使用模型均需联网。在下载目录打开 PowerShell，执行下方命令。逐字核对相应文件的哈希，不一致时不要打开。
 
 ```powershell
-Get-FileHash .\WBLink-1.6.9-Windows-x64-*.exe -Algorithm SHA256
+Get-FileHash .\WBLink-1.7.0-Windows-x64-*.exe -Algorithm SHA256
 ```
-
-`WBLink-Windows-x64.json` 是软件更新用的签名清单，无需手动安装。
-
-</details>
 
 ## 首次接入
 
-### 1. 安装 WBLink 并登录
-
-运行一个安装包即可。WBLink 会联网准备 CodeBuddy CLI。首页若提示 **安装 CC Switch**，点开后完成安装向导，启动一次 CC Switch。缺少微软组件时，按提示安装。
-
-回到 WBLink，点 **登录 CodeBuddy**，阅读数据提示后继续，在官方窗口完成登录。授权期间保留该窗口。看到 **已检测到账号目录**，说明 WBLink 已读到本机模型目录，具体权限以账号为准。
-
-### 2. 确认 CC Switch 聚合
-
-WBLink 会登记供应商和勾选的模型。如果首页已显示同步数量，直接进入第 3 步。若看到 **等待首次聚合确认**，按下表操作。
-
-| 位置 | 操作 | 如何确认 |
-| --- | --- | --- |
-| 左侧 **Codex → 聚合** | 找到「可添加」里的 WBLink，点右侧 **＋** | WBLink 移到「已添加」，旁边显示模型数量 |
-| 页面右上角 | 点 **切换到聚合模式** | 弹出默认供应商确认框 |
-| 默认供应商 | 保留原来的选择。原来使用官方账号时选 **OpenAI Official**，再确认 | 顶部显示聚合模式，WBLink 是成员 |
-| WBLink 首页 | 等待 CC Switch 生成目录 | 最后一项显示已同步的模型数量 |
-
-**不要把 WBLink 设成默认供应商。** 若 CC Switch 提示读取不到模型列表，请先检查 Codex 登录和原供应商的模型目录。[详细排查](FAQ.md) · [CC Switch 聚合指南](https://github.com/farion1231/cc-switch/blob/v4.0.60/docs/guides/aggregation-mode-guide-zh.md)
-
-![首页接入进度和模型勾选示例](assets/overview.png)
-
-### 3. 在 Codex 选择模型
-
-保存工作，彻底退出并重开 Codex。在新对话中展开模型选择器，选择任一带 `（WBLink）` 后缀的模型。想切回原线路时，选回原来的模型即可。
-
-![模型选择与示例对话示意图](assets/codex-demo.png)
-
-**检查接入结果。** 只看后缀无需发消息。要验证真实回复，可以问“Python 列表怎么去重并保留原顺序？”，再到 **用量 → 最近请求** 核对。发送消息可能消耗积分。没有收到回复时，先[排查请求状态](FAQ.md#使用中遇到问题)，避免重复提交。
-
-## 同一个项目里怎么换模型
-
-以修复“保存时偶尔生成重复记录”为例。先确认项目内容可以发送给相应服务，再按任务手动选择模型。
-
-1. **先查原因。** 在 Codex 项目中选原有 OpenAI 线路的模型，例如账号已有的 GPT-6.3。让它检查保存逻辑，找出可能重复提交的位置，评审修复方案。
-2. **再补测试。** 保存改动，在同一个项目新建对话，选带 `（WBLink）` 后缀的模型。可以这样问它，“请查看当前改动，为连续点击两次保存只生成一条记录的场景补一个回归测试。”
-3. **回到原线路。** 需要复核关键改动时，重新选择原模型即可。无需撤销接入或修改 CC Switch 默认供应商。
-
-新对话里请指明相关文件、改动或验收条件，别假设它读过上一段聊天。两边分别计算用量，WBLink 的用量页只统计经过它的请求。
+1. **启动 WBLink。** 按首页提示准备运行组件。若缺少 CC Switch，完成安装向导并启动一次。点 **登录 CodeBuddy**，在官方窗口授权。检测到目录后核对可用模型。
+2. **确认聚合。** 若首页已显示同步数量，直接继续。如提示等待首次确认，打开 CC Switch 的 **Codex → 聚合**，将 WBLink 加入列表，切换到聚合模式并保留原默认供应商。原来使用官方账号时保留 OpenAI Official。
+3. **保存工作并重启 Codex。** 选择带 **（WBLink）** 的模型。先发一条无敏感数据的短题，检查 WBLink 用量页中的模型与结果。首次测试也可能消耗积分。
 
 ## 日常使用
 
-| 想做什么 | 在哪里操作 |
-| --- | --- |
-| 只保留常用模型 | **模型** → 滚动勾选 → **同步到 CC Switch**。可点「恢复默认」后再同步。目录变更后按提示重开 Codex。 |
-| 查看适用场景和倍率 | **模型** → 查看名称下方的用途、限制和图文标记。右侧倍率取自账号目录，不能直接换算成单次费用。 |
-| 看积分、响应速度和失败记录 | **用量** → 按模型筛选，查看已报积分、成功率、首字中位数和最近请求。 |
-| 更新或开机启动 | **设置** → 检查更新、自动下载更新或登录 Windows 后自启动。内置更新跟踪正式版，校验通过后在下次启动时安装。 |
-| 暂时停止服务 | **设置 → 退出 WBLink 并停止服务**。这会保留接入配置。 |
-| 恢复原来的模型列表 | 先把默认模型和子代理切回原线路，再点 **设置 → 撤销接入**。详见[撤销步骤](FAQ.md#如何安全撤销接入)。 |
+- **模型** 中点刷新查看本机目录。升级会保留已有选择。希望使用本版推荐时，点 **恢复默认**，核对勾选后点 **同步到 CC Switch**。有提示时重启 Codex。
+- **用量** 显示本地记录。一次对话可包含多次工具续答，按上游回执核对积分。长任务建议先检查工具返回和变更，再批准下一步。
+- **设置** 可切换语言、浅深色及检查更新。关闭窗口留在托盘，点击托盘图标可还原。真正停止服务请使用退出命令。
 
-**模型变化。** 点 **模型 → 刷新** 重读本机最近一次完整目录，不会发起付费推理。已选线路下架时，核对选择后重新同步。图片输入能力以具体模型为准。
+| 选择 | 线路 | 1.7.0 实测 |
+|---|---|---|
+| 默认推荐 | GPT-6.2 Sol、Claude Sonnet 5.5 | 各 15 次提交，十步工具、非零退出识别、三轮多图、取消重建、手动压缩均通过 |
+| 高成本手选 | GPT-6.3 Astra | 同组检查通过，测试账号倍率 4.34×，超长会话尚未专项复验 |
+| 限定场景 | MiniMax M3.1 Flash | 文件、单图和压缩通过，仅验单图 |
+| 留意耗时 | Claude Haiku 5.5、GLM-5.4 | Haiku 三轮图序通过，第三轮五次响应合计约 118 秒。GLM 仅验单图，压缩约 60 秒 |
+| 暂不推荐 | Claude Opus 5.5 | 十步之后又请求一次命令，被拒绝。第三轮终答未完成，未测压缩，最长单笔约 94 秒 |
+| 暂不推荐 | GPT-6 Luna、GLM-5.3 Flash IOA、DeepSeek V4.1 Flash | Luna 未复读且单图失败。GLM 第二轮换序失败。DeepSeek 跨会话第三轮未复读，重复图顺序未通过 |
 
-**后台和更新。** 使用期间保持 WBLink 和 CC Switch 运行。最小化或点 × 会隐藏到托盘，单击托盘图标即可恢复。等任务结束后，点 **设置 → 检查更新 → 下载更新 → 重启更新**。如果旧版面板打不开，右键托盘图标退出 WBLink，然后运行[当前安装器](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9)。
+**其他线路**　Echo 自动选择模型，已移出列表。Kimi K2.8 Preview 暂不推荐，默认排除，仍可手选。模型页红字提示跨轮标识可能漂移，非零退出码未真机复验。GLM-5.3-IOA 曾因 `invalid_args` 停测，修复后暂未复验。其余旧线含 GPT-6.2 Astra，1.7.0 暂未复验，优先推荐核心线路。
 
-**个性化。** **设置 → 外观** 提供浅色和深色，默认浅色。**设置 → 语言** 可选跟随系统、简体中文或 English。重开后仍保留选择。
+### 数据与费用
 
-![用量和设置示例](assets/usage.png)
+`Codex → CC Switch → 本机 WBLink → CodeBuddy Code CLI（ACP）→ 官方服务`
 
-**读懂用量。** 请求成功率不计取消的请求。首字耗时中位数只统计有耗时记录的成功请求。积分显示「未上报」时，不能按零积分理解。以上软件截图使用 1.6.3 界面和示例数据。
+WBLink 最多同时运行两个 ACP 工作进程。项目方不设中转服务器。所选上下文、工具结果和图片会发给官方服务，请先确认有权发送。官方 CLI 管理登录，可能在本机缓存图片。WBLink 用本地 `usage.jsonl` 记录用量。取消请求的费用可能未知，实际扣费请核对官方账单。
 
-<a id="media"></a>
+独立闭源工具，与各平台无官方隶属关系。第三方许可见安装目录的 `Licenses` 和运行库许可文件。
 
-## 生图、改图与短视频
+## 撤销接入与回退
 
-1. 在 Codex 选择带「WBLink」后缀的模型。可以直接说「生成一张绿色纸飞机的图片」，也可以用下表中的指令开头。
-2. 在 WBLink 弹窗核对模型、工具和描述。确认后，本次描述及附图会发给 CodeBuddy。默认选「否」，90 秒未确认自动取消。拒绝时不会发起这次媒体请求。
-3. 点击回答中的文件链接，或前往 **用量 → CodeBuddy 媒体 → 打开目录**。
-
-| 用途 | 示例 | 同一条消息的附件 |
-| --- | --- | --- |
-| 生图 | `@wb-image 米色背景上的绿色纸飞机` | 无 |
-| 改图 | `@wb-edit 把纸飞机改成蓝色` | 一张 PNG、JPEG 或 WebP |
-| 短视频 | `@wb-video 纸飞机掠过湖面` | 可选一张参考图 |
-
-需要参考图时请在本条消息中附图。只写文件路径或引用之前的图片不会自动附上原图。ImageGen 和 VideoGen 是 CodeBuddy 提供的工具，不能据此推断对话模型自身的生成能力。这个入口暂不支持原始音视频直传、语音转写和独立生成音频。
-
-**费用与中断处理。** 推理与媒体生成可能分别计费，使用 Hy4 也一样。「未上报」不代表免费。提交后关闭客户端可能无法取消任务，请先检查输出目录和官方用量。WBLink 不会自动重试。相同任务类型、归一化描述与相同参考图字节的请求，跨会话、跨模型也会在 30 分钟内拦截重发。改动描述或重新编码图片可能被视为新任务。
-
-<a id="route-checks"></a>
-
-## 怎么看模型标记
-
-**推荐 · 图文与工具** 表示这条线路通过了图文和工具样本检查，其他能力请查看分项结果。更新保留你的勾选。要应用新推荐，在模型页点 **恢复默认**，核对后再同步到 CC Switch。重启 Codex 前请先保存工作。使用 CC Switch 4.0.60 时，可从首页打开 CC Switch 确认重启。如果没有提示，手动彻底退出并重新打开 Codex。
-
-- 本版最多推荐 8 条线路。展开模型卡片可查看图片输入、多步工具调用、长对话和子任务回传等分项结果。实际可选模型取决于账号目录。
-- 使用 v2 子智能体前，请将勾选的模型同步到 CC Switch，重启 Codex。新建对话，选择 WBLink 模型作为发起方，写清完整的子任务要求。发起方没有提供可读正文时，请求会在推理前停止。
-- 在隔离的 Codex 环境中，41 条真实子模型线路有 36 条首次通过首发、追加与回传检查，另 5 条使用新样本复验通过。该结果只覆盖子模型接收任务的场景，发起模型和桌面配置仍会影响结果。
-- 请求工具、读取结果后继续回答都可能产生费用。切换模型时，Codex 可能使用旧模型压缩上下文。缓存读写已包含在上报的输入量内，请勿重复相加。
-
-**红字** 说明已知问题。没有推荐标记的模型仍可按需勾选。目录新增线路需要经过验证才能推荐。
-
-## 安全与隐私
-
-| 环节 | 发生了什么 |
-| --- | --- |
-| 模型请求 | Codex → CC Switch → 本机 WBLink → 本机 CodeBuddy CLI → CodeBuddy 云端。项目方不设中转服务器。相关提示词、对话上下文、附件和工具结果可能发送给 CodeBuddy。 |
-| 登录与配置 | 登录由 CodeBuddy 处理。WBLink 读取本机 CLI 模型目录，管理 CC Switch 中的 WBLink 供应商、聚合条目及 Codex 目录中的对应模型。请妥善保管账号目录。 |
-| 安装与更新 | 在线安装器从 python.org 和 nodejs.org 下载运行环境。准备组件时还可能访问 npm、微软和 GitHub。软件更新来自 GitHub Releases。 |
-| 文件校验 | 软件源码未公开，更新清单已签名，EXE 尚无 Windows Authenticode 签名。请与[发布页](https://github.com/Solo-T/WBLink/releases/tag/v1.6.9)的 SHA-256 核对。哈希相符只能说明文件与发布件一致。 |
-
-WBLink 在 `%LOCALAPPDATA%\WBLink\usage.jsonl` 记录时间、请求 ID、模型、上报积分和耗时等用量信息。[CLI](https://www.codebuddy.cn/docs/cli/overview) 和 [CC Switch](https://github.com/farion1231/cc-switch/blob/v4.0.60/LICENSE) 单独安装，分别适用其自身条款。安装目录的 `Licenses` 和 `python/LICENSE.txt` 保留 Node.js、npm、WebView2 SDK、Python 等第三方许可。
-
-用量页按本机收到的回执统计。后台采样和重复提交拦截不能保证所有任务只产生一次计费，工具回合或主动重发都可能产生新请求。最终费用请查看 CodeBuddy 账单。
-
-WBLink 是独立第三方工具。产品和模型名仅用于说明兼容性，不代表官方背书，也不包含第三方账号授权。接入前请核对[腾讯云代码助手软件许可及服务协议](https://www.codebuddy.cn/agreement/)第 6.5、8.2 条和所在单位的数据政策。权限不明确时请先向服务方确认。
-
-## macOS
-
-**计划中。** 目前仅提供 Windows x64 安装包。Mac 版暂无下载和发布日期，以上安装步骤仅适用于 Windows。
+先备份模型选择和用量，切回原供应商，等任务结束。点 **设置 → 撤销接入**，确认其他聚合成员仍在，再点 **退出 WBLink**。如需降级，从 Releases 下载并核对旧版安装包，运行后核对版本、默认供应商与模型列表。不要删除 CC Switch 数据库。
