@@ -2,14 +2,6 @@
 
 # WBLink changelog
 
-## [1.7.2](https://github.com/Solo-T/WBLink/releases/tag/v1.7.2) · Windows x64
-
-**Search for `6.3` in Models to find GPT-6.3 Astra.** New installations select and pin GPT-6.2 Sol, Claude Sonnet 5.5, GPT-6.3 Astra and Claude Haiku 5.5. Search by name or model ID without losing selections outside the results. If Astra is missing, check your CodeBuddy account access and click **Reload**.
-
-Upgrades keep your selection. To switch to these four, choose **Models → Reset**, review the selection, click **Sync to CC Switch** and restart Codex if prompted. Availability depends on your account catalog and route status. Astra has a higher rate. Check image order on Haiku.
-
-The defaults reflect live tests on 1.7.1. Version 1.7.2 was tested offline for search, selection, sync, upgrades and rollback. No new model calls were made.
-
 ## [1.7.1](https://github.com/Solo-T/WBLink/releases/tag/v1.7.1) · Windows x64
 
 Four concurrent workers and progress events for long waits. Improved tool continuation, manual compaction and duplicate prevention after a failed turn. Isolated tests covered three subagent target models and read-only MCP. Confirm permissions for your own business tools.

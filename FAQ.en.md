@@ -1,10 +1,6 @@
 [简体中文](FAQ.md) · **English**　|　[Home](README.en.md) · [Guide](GUIDE.en.md) · [Changelog](CHANGELOG.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases)
 
-# FAQ · 1.7.2
-
-**Search for `6.3` in Models to find GPT-6.3 Astra.** New installations select and pin GPT-6.2 Sol, Claude Sonnet 5.5, GPT-6.3 Astra and Claude Haiku 5.5. Search by name or model ID without losing selections outside the results. If Astra is missing, check your CodeBuddy account access and click **Reload**.
-
-Upgrades keep your selection. To switch to these four, choose **Models → Reset**, review the selection, click **Sync to CC Switch** and restart Codex if prompted. Availability depends on your account catalog and route status. Astra has a higher rate. Check image order on Haiku.
+# FAQ · 1.7.1
 
 ### Can I transfer Codex quota?
 
@@ -32,10 +28,10 @@ High-effort tasks may take time to produce text. Check usage and task status bef
 
 Start with **GPT-6.2 Sol or Claude Sonnet 5.5**. GPT-6.3 Astra can cost more. Claude Haiku 5.5 missed a reordered image pair once and passed a fresh run. Check image order yourself. Earlier tests covered only single images on MiniMax M3.1 Flash and saw slow compaction on GLM-5.4. We do not recommend Opus 5.5, Luna, GLM-5.3 Flash or DeepSeek V4.1 Flash. Kimi K2.8 Preview may lose identifiers across turns. Nonzero exits remain unverified on Kimi. Echo has been removed. Other routes lack full validation on this version.
 
-The 1.7.1 local HTTP replay used 2,900 requests per version and configuration. Compared with 1.7.0, total P99 fell from 23.35 to 23.09 ms in memory and from 31.69 to 21.48 ms with persistence. In memory, connection P99 rose 1.28 ms while parsing, dispatch and writing improved. A prior 1.23 ms total P99 regression received a limited waiver after tracing connection scheduling. These measurements exclude cloud inference.
+Local HTTP replay used 2,900 requests per version and configuration. Compared with 1.7.0, total P99 fell from 23.35 to 23.09 ms in memory and from 31.69 to 21.48 ms with persistence. In memory, connection P99 rose 1.28 ms while parsing, dispatch and writing improved. A prior 1.23 ms total P99 regression received a limited waiver after tracing connection scheduling. These measurements exclude cloud inference.
 
 ### How do I verify or roll back?
 
-**Both EXEs are unsigned (no Authenticode).** Windows SmartScreen may show “Unknown publisher” or “Windows protected your PC”. Download only from this repository and compare the full SHA-256. Stop if it differs. The update manifest is signed separately. **VirusTotal scans are pending.** The VirusTotal links are hash lookups only. No scan result has been verified.
+**Both EXEs are unsigned (no Authenticode).** Windows SmartScreen may show “Unknown publisher” or “Windows protected your PC”. Download only from this repository and compare the full SHA-256. Stop if it differs. The update manifest is signed separately. **VirusTotal scans are pending.** The links below are hash lookups only. No scan result has been verified.
 
 Back up model selections and usage, switch to the original provider and finish active tasks. Disable automatic updates, undo integration in Settings, check that other members remain and quit WBLink. Verify and run your previous installer from Releases, then check the version and models. The 1.7.0 preview shows 1.7.0. Keep the CC Switch database.
