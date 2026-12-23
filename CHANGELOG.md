@@ -2,6 +2,14 @@
 
 # WBLink 更新日志
 
+## [1.7.2](https://github.com/Solo-T/WBLink/releases/tag/v1.7.2) · Windows x64
+
+**在模型页搜 `6.3` 就能找到 GPT-6.3 Astra。** 新安装默认勾选并置顶 GPT-6.2 Sol、Claude Sonnet 5.5、GPT-6.3 Astra 和 Claude Haiku 5.5。可按名称或模型 ID 搜索，搜索时保留其他勾选。若未列出，请确认 CodeBuddy 登录账号有该模型权限，再点 **刷新**。
+
+升级会保留原有选择。想切换到这四条，请在 **模型 → 恢复默认** 后核对勾选，点击 **同步到 CC Switch**，再按提示重启 Codex。实际可选项取决于账号目录和线路状态。Astra 倍率较高，Haiku 处理多张图片时请核对顺序。
+
+默认选择依据 1.7.1 四条线路的真机结果。1.7.2 验证了搜索、勾选、同步和升级回滚，未重新调用模型。
+
 ## [1.7.1](https://github.com/Solo-T/WBLink/releases/tag/v1.7.1) · Windows x64
 
 新增四路并发和长等待进度事件。改进工具续答、手动压缩与同一轮失败后的重复提交保护。隔离测试验证了 3 个目标模型的子代理调度和只读 MCP，业务工具权限仍需自行确认。
