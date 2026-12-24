@@ -2,6 +2,13 @@
 
 # WBLink 更新日志
 
+## [1.7.3](https://github.com/Solo-T/WBLink/releases/tag/v1.7.3) · Windows x64
+
+- 仅提供内含 Python 和 Node.js 的 Setup。首次接入需要联网，请先安装 Codex 桌面端。新装目标为 CC Switch 4.0.61、CodeBuddy Code 2.191.6 和 Codex CLI 0.180.0。
+- 跟随账号目录识别模型增删，已下架的模型需重新选择。跨供应商派发缺少可读正文时返回 422，可从 WBLink 父窗口派发或使用可选的本机派发工具。
+- 修复跨轮重复图片的编号和隔离任务的 PowerShell 执行。高推理多图任务首次进展等待延至至少 90 秒，仍受总时限约束。三谦只读派发可单独登录授权。
+- 并发槽位托管和后台省流拦截默认关闭。后台请求可能消耗积分，取消后的费用可能未知。排队超时可能返回 503。计费状态不明时不会自动重发。
+
 ## [1.7.2](https://github.com/Solo-T/WBLink/releases/tag/v1.7.2) · Windows x64
 
 **在模型页搜 `6.3` 就能找到 GPT-6.3 Astra。** 新安装默认勾选并置顶 GPT-6.2 Sol、Claude Sonnet 5.5、GPT-6.3 Astra 和 Claude Haiku 5.5。可按名称或模型 ID 搜索，搜索时保留其他勾选。若未列出，请确认 CodeBuddy 登录账号有该模型权限，再点 **刷新**。

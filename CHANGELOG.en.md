@@ -2,6 +2,13 @@
 
 # WBLink changelog
 
+## [1.7.3](https://github.com/Solo-T/WBLink/releases/tag/v1.7.3) · Windows x64
+
+- Setup includes Python and Node.js. Install Codex Desktop first. Initial setup requires internet access. New setups target CC Switch 4.0.61, CodeBuddy Code 2.191.6 and Codex CLI 0.180.0.
+- Availability follows the account catalog. Removed models require explicit reselection. A cross-provider task without readable input returns 422. Start in a WBLink parent window or use the optional local dispatcher.
+- Fixes cover repeated images in new orders and PowerShell execution in isolated tasks. High-effort multi-image requests get at least 90 seconds for initial progress within the overall deadline. Read-only ThreeQian dispatch supports separate OAuth login.
+- Managed Codex slots and background sample blocking are off by default. Background calls may use credits. Cancellation costs may be unknown. Queue timeouts can return 503. WBLink does not resubmit when billing is uncertain.
+
 ## [1.7.2](https://github.com/Solo-T/WBLink/releases/tag/v1.7.2) · Windows x64
 
 **Search for `6.3` in Models to find GPT-6.3 Astra.** New installations select and pin GPT-6.2 Sol, Claude Sonnet 5.5, GPT-6.3 Astra and Claude Haiku 5.5. Search by name or model ID without losing selections outside the results. If Astra is missing, check your CodeBuddy account access and click **Reload**.

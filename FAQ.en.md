@@ -1,8 +1,10 @@
 [简体中文](FAQ.md) · **English**　|　[Home](README.en.md) · [Guide](GUIDE.en.md) · [Changelog](CHANGELOG.en.md) · [Releases](https://github.com/Solo-T/WBLink/releases)
 
-# FAQ · 1.7.2
+# FAQ · 1.7.3
 
-**Search for `6.3` in Models to find GPT-6.3 Astra.** New installations select and pin GPT-6.2 Sol, Claude Sonnet 5.5, GPT-6.3 Astra and Claude Haiku 5.5. Search by name or model ID without losing selections outside the results. If Astra is missing, check your CodeBuddy account access and click **Reload**.
+**1.7.3 supports CC Switch 4.0.61.** Improvements cover consecutive subagent waves, reordered images and read-only MCP access. Existing users can check for updates in Settings.
+
+Search Models by name or ID. New installations prioritize GPT-6.2 Sol, Claude Sonnet 5.5, GPT-6.3 Astra and Claude Haiku 5.5 where available. If 6.3 is missing, check your CodeBuddy account catalog and reload.
 
 Upgrades keep your selection. To switch to these four, choose **Models → Reset**, review the selection, click **Sync to CC Switch** and restart Codex if prompted. Availability depends on your account catalog and route status. Astra has a higher rate. Check image order on Haiku.
 
@@ -10,7 +12,7 @@ Upgrades keep your selection. To switch to these four, choose **Models → Reset
 
 No. The providers meter usage separately.
 
-Codex → CC Switch → local WBLink → CodeBuddy Code CLI (ACP) → official service. WBLink supports up to four concurrent ACP workers. The project runs no relay. Selected context, images and tool outputs go upstream. Send only authorized data. The official CLI may cache images locally. Usage comes from local `usage.jsonl`. Cancellation costs can be unknown. Check your provider’s bill.
+Codex → CC Switch → local WBLink → CodeBuddy Code CLI (ACP) → official service. WBLink keeps four ACP workers warm and normally runs six in parallel. The project runs no relay. Selected context, images and tool outputs go upstream. Send only authorized data. The official CLI may cache images locally. Usage comes from local `usage.jsonl`. Cancellation costs can be unknown. Check your provider’s bill.
 
 ### Why are some models missing from the picker?
 
@@ -36,6 +38,10 @@ The 1.7.1 local HTTP replay used 2,900 requests per version and configuration. C
 
 ### How do I verify or roll back?
 
-**Both EXEs are unsigned (no Authenticode).** Windows SmartScreen may show “Unknown publisher” or “Windows protected your PC”. Download only from this repository and compare the full SHA-256. Stop if it differs. The update manifest is signed separately. **VirusTotal scans are pending.** The VirusTotal links are hash lookups only. No scan result has been verified.
+**Verify SHA-256 before installing.** Setup has no Authenticode signature. SmartScreen may show “Unknown publisher”. The update manifest is signed separately. Some scanners flagged an earlier preview. This build has a different hash and no verified VirusTotal result. Stop on a security alert or hash mismatch. Keep protection enabled.
 
-Back up model selections and usage, switch to the original provider and finish active tasks. Disable automatic updates, undo integration in Settings, check that other members remain and quit WBLink. Verify and run your previous installer from Releases, then check the version and models. The 1.7.0 preview shows 1.7.0. Keep the CC Switch database.
+Unregister the optional dispatcher if you enabled it and restore managed slots first. Back up model selections and usage, switch to the original provider and finish active tasks. Disable automatic updates, undo integration in Settings, check that other members remain and quit WBLink. Verify and run your previous installer from Releases, then check the version and models. The 1.7.0 preview shows 1.7.0. Keep the CC Switch database.
+
+### Why did my subtask return 422?
+
+Cross-provider delegation can arrive without readable task text. Start in a WBLink parent window or send the task explicitly using the [guide](GUIDE.en.md). If non-interactive approval fails or times out, check permissions and tool receipts before submitting again.
